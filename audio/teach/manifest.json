@@ -1,0 +1,648 @@
+{
+  "zh": {
+    "兩": {
+      "hk": "audio/teach/zh_hk_00.mp3?v=3",
+      "tw": "audio/teach/zh_tw_00.mp3?v=3",
+      "sent": "audio/teach/zh_sent_00.mp3?v=3"
+    },
+    "爬": {
+      "hk": "audio/teach/zh_hk_01.mp3?v=3",
+      "tw": "audio/teach/zh_tw_01.mp3?v=3",
+      "sent": "audio/teach/zh_sent_01.mp3?v=3"
+    },
+    "植物": {
+      "hk": "audio/teach/zh_hk_02.mp3?v=3",
+      "tw": "audio/teach/zh_tw_02.mp3?v=3",
+      "sent": "audio/teach/zh_sent_02.mp3?v=3"
+    },
+    "自然": {
+      "hk": "audio/teach/zh_hk_03.mp3?v=3",
+      "tw": "audio/teach/zh_tw_03.mp3?v=3",
+      "sent": "audio/teach/zh_sent_03.mp3?v=3"
+    },
+    "昆蟲": {
+      "hk": "audio/teach/zh_hk_04.mp3?v=3",
+      "tw": "audio/teach/zh_tw_04.mp3?v=3",
+      "sent": "audio/teach/zh_sent_04.mp3?v=3"
+    },
+    "雀巢": {
+      "hk": "audio/teach/zh_hk_05.mp3?v=3",
+      "tw": "audio/teach/zh_tw_05.mp3?v=3",
+      "sent": "audio/teach/zh_sent_05.mp3?v=3"
+    },
+    "叢": {
+      "hk": "audio/teach/zh_hk_06.mp3?v=3",
+      "tw": "audio/teach/zh_tw_06.mp3?v=3",
+      "sent": "audio/teach/zh_sent_06.mp3?v=3"
+    },
+    "卵": {
+      "hk": "audio/teach/zh_hk_07.mp3?v=3",
+      "tw": "audio/teach/zh_tw_07.mp3?v=3",
+      "sent": "audio/teach/zh_sent_07.mp3?v=3"
+    },
+    "胎": {
+      "hk": "audio/teach/zh_hk_08.mp3?v=3",
+      "tw": "audio/teach/zh_tw_08.mp3?v=3",
+      "sent": "audio/teach/zh_sent_08.mp3?v=3"
+    },
+    "保護": {
+      "hk": "audio/teach/zh_hk_09.mp3?v=3",
+      "tw": "audio/teach/zh_tw_09.mp3?v=3",
+      "sent": "audio/teach/zh_sent_09.mp3?v=3"
+    },
+    "環境": {
+      "hk": "audio/teach/zh_hk_10.mp3?v=3",
+      "tw": "audio/teach/zh_tw_10.mp3?v=3",
+      "sent": "audio/teach/zh_sent_10.mp3?v=3"
+    },
+    "餵飼": {
+      "hk": "audio/teach/zh_hk_11.mp3?v=3",
+      "tw": "audio/teach/zh_tw_11.mp3?v=3",
+      "sent": "audio/teach/zh_sent_11.mp3?v=3"
+    },
+    "性命": {
+      "hk": "audio/teach/zh_hk_12.mp3?v=3",
+      "tw": "audio/teach/zh_tw_12.mp3?v=3",
+      "sent": "audio/teach/zh_sent_12.mp3?v=3"
+    },
+    "資源": {
+      "hk": "audio/teach/zh_hk_13.mp3?v=3",
+      "tw": "audio/teach/zh_tw_13.mp3?v=3",
+      "sent": "audio/teach/zh_sent_13.mp3?v=3"
+    },
+    "生態": {
+      "hk": "audio/teach/zh_hk_14.mp3?v=3",
+      "tw": "audio/teach/zh_tw_14.mp3?v=3",
+      "sent": "audio/teach/zh_sent_14.mp3?v=3"
+    },
+    "棲息": {
+      "hk": "audio/teach/zh_hk_15.mp3?v=3",
+      "tw": "audio/teach/zh_tw_15.mp3?v=3",
+      "sent": "audio/teach/zh_sent_15.mp3?v=3"
+    },
+    "繁殖": {
+      "hk": "audio/teach/zh_hk_16.mp3?v=3",
+      "tw": "audio/teach/zh_tw_16.mp3?v=3",
+      "sent": "audio/teach/zh_sent_16.mp3?v=3"
+    },
+    "遷徙": {
+      "hk": "audio/teach/zh_hk_17.mp3?v=3",
+      "tw": "audio/teach/zh_tw_17.mp3?v=3",
+      "sent": "audio/teach/zh_sent_17.mp3?v=3"
+    },
+    "哺乳類": {
+      "hk": "audio/teach/zh_hk_18.mp3?v=3",
+      "tw": "audio/teach/zh_tw_18.mp3?v=3",
+      "sent": "audio/teach/zh_sent_18.mp3?v=3"
+    },
+    "瀕臨": {
+      "hk": "audio/teach/zh_hk_19.mp3?v=3",
+      "tw": "audio/teach/zh_tw_19.mp3?v=3",
+      "sent": "audio/teach/zh_sent_19.mp3?v=3"
+    },
+    "絕種": {
+      "hk": "audio/teach/zh_hk_20.mp3?v=3",
+      "tw": "audio/teach/zh_tw_20.mp3?v=3",
+      "sent": "audio/teach/zh_sent_20.mp3?v=3"
+    },
+    "復育": {
+      "hk": "audio/teach/zh_hk_21.mp3?v=3",
+      "tw": "audio/teach/zh_tw_21.mp3?v=3",
+      "sent": "audio/teach/zh_sent_21.mp3?v=3"
+    },
+    "歡笑": {
+      "hk": "audio/teach/zh_hk_22.mp3?v=3",
+      "tw": "audio/teach/zh_tw_22.mp3?v=3",
+      "sent": "audio/teach/zh_sent_22.mp3?v=3"
+    },
+    "感謝": {
+      "hk": "audio/teach/zh_hk_23.mp3?v=3",
+      "tw": "audio/teach/zh_tw_23.mp3?v=3",
+      "sent": "audio/teach/zh_sent_23.mp3?v=3"
+    },
+    "陪伴": {
+      "hk": "audio/teach/zh_hk_24.mp3?v=3",
+      "tw": "audio/teach/zh_tw_24.mp3?v=3",
+      "sent": "audio/teach/zh_sent_24.mp3?v=3"
+    },
+    "照顧": {
+      "hk": "audio/teach/zh_hk_25.mp3?v=3",
+      "tw": "audio/teach/zh_tw_25.mp3?v=3",
+      "sent": "audio/teach/zh_sent_25.mp3?v=3"
+    },
+    "善良": {
+      "hk": "audio/teach/zh_hk_26.mp3?v=3",
+      "tw": "audio/teach/zh_tw_26.mp3?v=3",
+      "sent": "audio/teach/zh_sent_26.mp3?v=3"
+    },
+    "支持": {
+      "hk": "audio/teach/zh_hk_27.mp3?v=3",
+      "tw": "audio/teach/zh_tw_27.mp3?v=3",
+      "sent": "audio/teach/zh_sent_27.mp3?v=3"
+    },
+    "原諒": {
+      "hk": "audio/teach/zh_hk_28.mp3?v=3",
+      "tw": "audio/teach/zh_tw_28.mp3?v=3",
+      "sent": "audio/teach/zh_sent_28.mp3?v=3"
+    },
+    "勤奮": {
+      "hk": "audio/teach/zh_hk_29.mp3?v=3",
+      "tw": "audio/teach/zh_tw_29.mp3?v=3",
+      "sent": "audio/teach/zh_sent_29.mp3?v=3"
+    },
+    "商量": {
+      "hk": "audio/teach/zh_hk_30.mp3?v=3",
+      "tw": "audio/teach/zh_tw_30.mp3?v=3",
+      "sent": "audio/teach/zh_sent_30.mp3?v=3"
+    },
+    "付出": {
+      "hk": "audio/teach/zh_hk_31.mp3?v=3",
+      "tw": "audio/teach/zh_tw_31.mp3?v=3",
+      "sent": "audio/teach/zh_sent_31.mp3?v=3"
+    },
+    "欣賞": {
+      "hk": "audio/teach/zh_hk_32.mp3?v=3",
+      "tw": "audio/teach/zh_tw_32.mp3?v=3",
+      "sent": "audio/teach/zh_sent_32.mp3?v=3"
+    },
+    "扶助": {
+      "hk": "audio/teach/zh_hk_33.mp3?v=3",
+      "tw": "audio/teach/zh_tw_33.mp3?v=3",
+      "sent": "audio/teach/zh_sent_33.mp3?v=3"
+    },
+    "接納": {
+      "hk": "audio/teach/zh_hk_34.mp3?v=3",
+      "tw": "audio/teach/zh_tw_34.mp3?v=3",
+      "sent": "audio/teach/zh_sent_34.mp3?v=3"
+    },
+    "品德": {
+      "hk": "audio/teach/zh_hk_35.mp3?v=3",
+      "tw": "audio/teach/zh_tw_35.mp3?v=3",
+      "sent": "audio/teach/zh_sent_35.mp3?v=3"
+    },
+    "包容": {
+      "hk": "audio/teach/zh_hk_36.mp3?v=3",
+      "tw": "audio/teach/zh_tw_36.mp3?v=3",
+      "sent": "audio/teach/zh_sent_36.mp3?v=3"
+    },
+    "傾訴": {
+      "hk": "audio/teach/zh_hk_37.mp3?v=3",
+      "tw": "audio/teach/zh_tw_37.mp3?v=3",
+      "sent": "audio/teach/zh_sent_37.mp3?v=3"
+    },
+    "同理": {
+      "hk": "audio/teach/zh_hk_38.mp3?v=3",
+      "tw": "audio/teach/zh_tw_38.mp3?v=3",
+      "sent": "audio/teach/zh_sent_38.mp3?v=3"
+    },
+    "慷慨": {
+      "hk": "audio/teach/zh_hk_39.mp3?v=3",
+      "tw": "audio/teach/zh_tw_39.mp3?v=3",
+      "sent": "audio/teach/zh_sent_39.mp3?v=3"
+    },
+    "謙卑": {
+      "hk": "audio/teach/zh_hk_40.mp3?v=3",
+      "tw": "audio/teach/zh_tw_40.mp3?v=3",
+      "sent": "audio/teach/zh_sent_40.mp3?v=3"
+    },
+    "厭惡": {
+      "hk": "audio/teach/zh_hk_41.mp3?v=3",
+      "tw": "audio/teach/zh_tw_41.mp3?v=3",
+      "sent": "audio/teach/zh_sent_41.mp3?v=3"
+    },
+    "我的家": {
+      "hk": "audio/teach/zh_hk_42.mp3?v=3",
+      "tw": "audio/teach/zh_tw_42.mp3?v=3",
+      "sent": "audio/teach/zh_sent_42.mp3?v=3"
+    },
+    "家庭": {
+      "hk": "audio/teach/zh_hk_43.mp3?v=3",
+      "tw": "audio/teach/zh_tw_43.mp3?v=3",
+      "sent": "audio/teach/zh_sent_43.mp3?v=3"
+    },
+    "客廳": {
+      "hk": "audio/teach/zh_hk_44.mp3?v=3",
+      "tw": "audio/teach/zh_tw_44.mp3?v=3",
+      "sent": "audio/teach/zh_sent_44.mp3?v=3"
+    },
+    "睡房": {
+      "hk": "audio/teach/zh_hk_45.mp3?v=3",
+      "tw": "audio/teach/zh_tw_45.mp3?v=3",
+      "sent": "audio/teach/zh_sent_45.mp3?v=3"
+    },
+    "浴室": {
+      "hk": "audio/teach/zh_hk_46.mp3?v=3",
+      "tw": "audio/teach/zh_tw_46.mp3?v=3",
+      "sent": "audio/teach/zh_sent_46.mp3?v=3"
+    },
+    "廚房": {
+      "hk": "audio/teach/zh_hk_47.mp3?v=3",
+      "tw": "audio/teach/zh_tw_47.mp3?v=3",
+      "sent": "audio/teach/zh_sent_47.mp3?v=3"
+    },
+    "害怕": {
+      "hk": "audio/teach/zh_hk_48.mp3?v=3",
+      "tw": "audio/teach/zh_tw_48.mp3?v=3",
+      "sent": "audio/teach/zh_sent_48.mp3?v=3"
+    },
+    "擔心": {
+      "hk": "audio/teach/zh_hk_49.mp3?v=3",
+      "tw": "audio/teach/zh_tw_49.mp3?v=3",
+      "sent": "audio/teach/zh_sent_49.mp3?v=3"
+    },
+    "害羞": {
+      "hk": "audio/teach/zh_hk_50.mp3?v=3",
+      "tw": "audio/teach/zh_tw_50.mp3?v=3",
+      "sent": "audio/teach/zh_sent_50.mp3?v=3"
+    },
+    "孝順": {
+      "hk": "audio/teach/zh_hk_51.mp3?v=3",
+      "tw": "audio/teach/zh_tw_51.mp3?v=3",
+      "sent": "audio/teach/zh_sent_51.mp3?v=3"
+    },
+    "醫生": {
+      "hk": "audio/teach/zh_hk_52.mp3?v=3",
+      "tw": "audio/teach/zh_tw_52.mp3?v=3",
+      "sent": "audio/teach/zh_sent_52.mp3?v=3"
+    },
+    "警察": {
+      "hk": "audio/teach/zh_hk_53.mp3?v=3",
+      "tw": "audio/teach/zh_tw_53.mp3?v=3",
+      "sent": "audio/teach/zh_sent_53.mp3?v=3"
+    },
+    "消防員": {
+      "hk": "audio/teach/zh_hk_54.mp3?v=3",
+      "tw": "audio/teach/zh_tw_54.mp3?v=3",
+      "sent": "audio/teach/zh_sent_54.mp3?v=3"
+    },
+    "郵差": {
+      "hk": "audio/teach/zh_hk_55.mp3?v=3",
+      "tw": "audio/teach/zh_tw_55.mp3?v=3",
+      "sent": "audio/teach/zh_sent_55.mp3?v=3"
+    },
+    "記者": {
+      "hk": "audio/teach/zh_hk_56.mp3?v=3",
+      "tw": "audio/teach/zh_tw_56.mp3?v=3",
+      "sent": "audio/teach/zh_sent_56.mp3?v=3"
+    },
+    "中秋節": {
+      "hk": "audio/teach/zh_hk_57.mp3?v=3",
+      "tw": "audio/teach/zh_tw_57.mp3?v=3",
+      "sent": "audio/teach/zh_sent_57.mp3?v=3"
+    },
+    "國慶節": {
+      "hk": "audio/teach/zh_hk_58.mp3?v=3",
+      "tw": "audio/teach/zh_tw_58.mp3?v=3",
+      "sent": "audio/teach/zh_sent_58.mp3?v=3"
+    },
+    "姓名": {
+      "hk": "audio/teach/zh_hk_59.mp3?v=3",
+      "tw": "audio/teach/zh_tw_59.mp3?v=3",
+      "sent": "audio/teach/zh_sent_59.mp3?v=3"
+    },
+    "日期": {
+      "hk": "audio/teach/zh_hk_60.mp3?v=3",
+      "tw": "audio/teach/zh_tw_60.mp3?v=3",
+      "sent": "audio/teach/zh_sent_60.mp3?v=3"
+    },
+    "校長": {
+      "hk": "audio/teach/zh_hk_61.mp3?v=3",
+      "tw": "audio/teach/zh_tw_61.mp3?v=3",
+      "sent": "audio/teach/zh_sent_61.mp3?v=3"
+    },
+    "班主任": {
+      "hk": "audio/teach/zh_hk_62.mp3?v=3",
+      "tw": "audio/teach/zh_tw_62.mp3?v=3",
+      "sent": "audio/teach/zh_sent_62.mp3?v=3"
+    },
+    "班別": {
+      "hk": "audio/teach/zh_hk_63.mp3?v=3",
+      "tw": "audio/teach/zh_tw_63.mp3?v=3",
+      "sent": "audio/teach/zh_sent_63.mp3?v=3"
+    },
+    "幼高班": {
+      "hk": "audio/teach/zh_hk_64.mp3?v=3",
+      "tw": "audio/teach/zh_tw_64.mp3?v=3",
+      "sent": "audio/teach/zh_sent_64.mp3?v=3"
+    },
+    "主任": {
+      "hk": "audio/teach/zh_hk_65.mp3?v=3",
+      "tw": "audio/teach/zh_tw_65.mp3?v=3",
+      "sent": "audio/teach/zh_sent_65.mp3?v=3"
+    },
+    "副校長": {
+      "hk": "audio/teach/zh_hk_66.mp3?v=3",
+      "tw": "audio/teach/zh_tw_66.mp3?v=3",
+      "sent": "audio/teach/zh_sent_66.mp3?v=3"
+    },
+    "學號": {
+      "hk": "audio/teach/zh_hk_67.mp3?v=3",
+      "tw": "audio/teach/zh_tw_67.mp3?v=3",
+      "sent": "audio/teach/zh_sent_67.mp3?v=3"
+    }
+  },
+  "write": {
+    "吹": {
+      "hk": "audio/write/char_hk_00.mp3?v=3",
+      "tw": "audio/write/char_tw_00.mp3?v=3",
+      "sent": "audio/write/char_sent_00.mp3?v=3"
+    },
+    "吃": {
+      "hk": "audio/write/char_hk_01.mp3?v=3",
+      "tw": "audio/write/char_tw_01.mp3?v=3",
+      "sent": "audio/write/char_sent_01.mp3?v=3"
+    },
+    "唱": {
+      "hk": "audio/write/char_hk_02.mp3?v=3",
+      "tw": "audio/write/char_tw_02.mp3?v=3",
+      "sent": "audio/write/char_sent_02.mp3?v=3"
+    },
+    "姐": {
+      "hk": "audio/write/char_hk_03.mp3?v=3",
+      "tw": "audio/write/char_tw_03.mp3?v=3",
+      "sent": "audio/write/char_sent_03.mp3?v=3"
+    },
+    "妹": {
+      "hk": "audio/write/char_hk_04.mp3?v=3",
+      "tw": "audio/write/char_tw_04.mp3?v=3",
+      "sent": "audio/write/char_sent_04.mp3?v=3"
+    },
+    "好": {
+      "hk": "audio/write/char_hk_05.mp3?v=3",
+      "tw": "audio/write/char_tw_05.mp3?v=3",
+      "sent": "audio/write/char_sent_05.mp3?v=3"
+    },
+    "你": {
+      "hk": "audio/write/char_hk_06.mp3?v=3",
+      "tw": "audio/write/char_tw_06.mp3?v=3",
+      "sent": "audio/write/char_sent_06.mp3?v=3"
+    },
+    "們": {
+      "hk": "audio/write/char_hk_07.mp3?v=3",
+      "tw": "audio/write/char_tw_07.mp3?v=3",
+      "sent": "audio/write/char_sent_07.mp3?v=3"
+    }
+  },
+  "en": {
+    "cat": {
+      "word": "audio/teach/en_w_00.mp3?v=3",
+      "sent": "audio/teach/en_s_00.mp3?v=3"
+    },
+    "dog": {
+      "word": "audio/teach/en_w_01.mp3?v=3",
+      "sent": "audio/teach/en_s_01.mp3?v=3"
+    },
+    "bird": {
+      "word": "audio/teach/en_w_02.mp3?v=3",
+      "sent": "audio/teach/en_s_02.mp3?v=3"
+    },
+    "duck": {
+      "word": "audio/teach/en_w_03.mp3?v=3",
+      "sent": "audio/teach/en_s_03.mp3?v=3"
+    },
+    "fish": {
+      "word": "audio/teach/en_w_04.mp3?v=3",
+      "sent": "audio/teach/en_s_04.mp3?v=3"
+    },
+    "rabbit": {
+      "word": "audio/teach/en_w_05.mp3?v=3",
+      "sent": "audio/teach/en_s_05.mp3?v=3"
+    },
+    "mouse": {
+      "word": "audio/teach/en_w_06.mp3?v=3",
+      "sent": "audio/teach/en_s_06.mp3?v=3"
+    },
+    "panda": {
+      "word": "audio/teach/en_w_07.mp3?v=3",
+      "sent": "audio/teach/en_s_07.mp3?v=3"
+    },
+    "horse": {
+      "word": "audio/teach/en_w_08.mp3?v=3",
+      "sent": "audio/teach/en_s_08.mp3?v=3"
+    },
+    "kitten": {
+      "word": "audio/teach/en_w_09.mp3?v=3",
+      "sent": "audio/teach/en_s_09.mp3?v=3"
+    },
+    "lamb": {
+      "word": "audio/teach/en_w_10.mp3?v=3",
+      "sent": "audio/teach/en_s_10.mp3?v=3"
+    },
+    "hippo": {
+      "word": "audio/teach/en_w_11.mp3?v=3",
+      "sent": "audio/teach/en_s_11.mp3?v=3"
+    },
+    "dolphin": {
+      "word": "audio/teach/en_w_12.mp3?v=3",
+      "sent": "audio/teach/en_s_12.mp3?v=3"
+    },
+    "egg": {
+      "word": "audio/teach/en_w_13.mp3?v=3",
+      "sent": "audio/teach/en_s_13.mp3?v=3"
+    },
+    "food": {
+      "word": "audio/teach/en_w_14.mp3?v=3",
+      "sent": "audio/teach/en_s_14.mp3?v=3"
+    },
+    "rice": {
+      "word": "audio/teach/en_w_15.mp3?v=3",
+      "sent": "audio/teach/en_s_15.mp3?v=3"
+    },
+    "jam": {
+      "word": "audio/teach/en_w_16.mp3?v=3",
+      "sent": "audio/teach/en_s_16.mp3?v=3"
+    },
+    "bun": {
+      "word": "audio/teach/en_w_17.mp3?v=3",
+      "sent": "audio/teach/en_s_17.mp3?v=3"
+    },
+    "ice": {
+      "word": "audio/teach/en_w_18.mp3?v=3",
+      "sent": "audio/teach/en_s_18.mp3?v=3"
+    },
+    "cherry": {
+      "word": "audio/teach/en_w_19.mp3?v=3",
+      "sent": "audio/teach/en_s_19.mp3?v=3"
+    },
+    "pizza": {
+      "word": "audio/teach/en_w_20.mp3?v=3",
+      "sent": "audio/teach/en_s_20.mp3?v=3"
+    },
+    "sushi": {
+      "word": "audio/teach/en_w_21.mp3?v=3",
+      "sent": "audio/teach/en_s_21.mp3?v=3"
+    },
+    "curry": {
+      "word": "audio/teach/en_w_22.mp3?v=3",
+      "sent": "audio/teach/en_s_22.mp3?v=3"
+    },
+    "coffee": {
+      "word": "audio/teach/en_w_23.mp3?v=3",
+      "sent": "audio/teach/en_s_23.mp3?v=3"
+    },
+    "dinner": {
+      "word": "audio/teach/en_w_24.mp3?v=3",
+      "sent": "audio/teach/en_s_24.mp3?v=3"
+    },
+    "yummy": {
+      "word": "audio/teach/en_w_25.mp3?v=3",
+      "sent": "audio/teach/en_s_25.mp3?v=3"
+    },
+    "hungry": {
+      "word": "audio/teach/en_w_26.mp3?v=3",
+      "sent": "audio/teach/en_s_26.mp3?v=3"
+    },
+    "noodles": {
+      "word": "audio/teach/en_w_27.mp3?v=3",
+      "sent": "audio/teach/en_s_27.mp3?v=3"
+    },
+    "dim sum": {
+      "word": "audio/teach/en_w_28.mp3?v=3",
+      "sent": "audio/teach/en_s_28.mp3?v=3"
+    },
+    "taco": {
+      "word": "audio/teach/en_w_29.mp3?v=3",
+      "sent": "audio/teach/en_s_29.mp3?v=3"
+    },
+    "hamburger": {
+      "word": "audio/teach/en_w_30.mp3?v=3",
+      "sent": "audio/teach/en_s_30.mp3?v=3"
+    },
+    "fish and chips": {
+      "word": "audio/teach/en_w_31.mp3?v=3",
+      "sent": "audio/teach/en_s_31.mp3?v=3"
+    },
+    "tap": {
+      "word": "audio/teach/en_w_32.mp3?v=3",
+      "sent": "audio/teach/en_s_32.mp3?v=3"
+    },
+    "net": {
+      "word": "audio/teach/en_w_33.mp3?v=3",
+      "sent": "audio/teach/en_s_33.mp3?v=3"
+    },
+    "bell": {
+      "word": "audio/teach/en_w_34.mp3?v=3",
+      "sent": "audio/teach/en_s_34.mp3?v=3"
+    },
+    "bowl": {
+      "word": "audio/teach/en_w_35.mp3?v=3",
+      "sent": "audio/teach/en_s_35.mp3?v=3"
+    },
+    "fork": {
+      "word": "audio/teach/en_w_36.mp3?v=3",
+      "sent": "audio/teach/en_s_36.mp3?v=3"
+    },
+    "spoon": {
+      "word": "audio/teach/en_w_37.mp3?v=3",
+      "sent": "audio/teach/en_s_37.mp3?v=3"
+    },
+    "knife": {
+      "word": "audio/teach/en_w_38.mp3?v=3",
+      "sent": "audio/teach/en_s_38.mp3?v=3"
+    },
+    "dress": {
+      "word": "audio/teach/en_w_39.mp3?v=3",
+      "sent": "audio/teach/en_s_39.mp3?v=3"
+    },
+    "ladder": {
+      "word": "audio/teach/en_w_40.mp3?v=3",
+      "sent": "audio/teach/en_s_40.mp3?v=3"
+    },
+    "hammer": {
+      "word": "audio/teach/en_w_41.mp3?v=3",
+      "sent": "audio/teach/en_s_41.mp3?v=3"
+    },
+    "letter": {
+      "word": "audio/teach/en_w_42.mp3?v=3",
+      "sent": "audio/teach/en_s_42.mp3?v=3"
+    },
+    "chopsticks": {
+      "word": "audio/teach/en_w_43.mp3?v=3",
+      "sent": "audio/teach/en_s_43.mp3?v=3"
+    },
+    "utensil": {
+      "word": "audio/teach/en_w_44.mp3?v=3",
+      "sent": "audio/teach/en_s_44.mp3?v=3"
+    },
+    "five": {
+      "word": "audio/teach/en_w_45.mp3?v=3",
+      "sent": "audio/teach/en_s_45.mp3?v=3"
+    },
+    "six": {
+      "word": "audio/teach/en_w_46.mp3?v=3",
+      "sent": "audio/teach/en_s_46.mp3?v=3"
+    },
+    "hand": {
+      "word": "audio/teach/en_w_47.mp3?v=3",
+      "sent": "audio/teach/en_s_47.mp3?v=3"
+    },
+    "seven": {
+      "word": "audio/teach/en_w_48.mp3?v=3",
+      "sent": "audio/teach/en_s_48.mp3?v=3"
+    },
+    "leg": {
+      "word": "audio/teach/en_w_49.mp3?v=3",
+      "sent": "audio/teach/en_s_49.mp3?v=3"
+    },
+    "eight": {
+      "word": "audio/teach/en_w_50.mp3?v=3",
+      "sent": "audio/teach/en_s_50.mp3?v=3"
+    },
+    "knee": {
+      "word": "audio/teach/en_w_51.mp3?v=3",
+      "sent": "audio/teach/en_s_51.mp3?v=3"
+    },
+    "wrist": {
+      "word": "audio/teach/en_w_52.mp3?v=3",
+      "sent": "audio/teach/en_s_52.mp3?v=3"
+    },
+    "sun": {
+      "word": "audio/teach/en_w_53.mp3?v=3",
+      "sent": "audio/teach/en_s_53.mp3?v=3"
+    },
+    "gate": {
+      "word": "audio/teach/en_w_54.mp3?v=3",
+      "sent": "audio/teach/en_s_54.mp3?v=3"
+    },
+    "rain": {
+      "word": "audio/teach/en_w_55.mp3?v=3",
+      "sent": "audio/teach/en_s_55.mp3?v=3"
+    },
+    "city": {
+      "word": "audio/teach/en_w_56.mp3?v=3",
+      "sent": "audio/teach/en_s_56.mp3?v=3"
+    },
+    "China": {
+      "word": "audio/teach/en_w_57.mp3?v=3",
+      "sent": "audio/teach/en_s_57.mp3?v=3"
+    },
+    "Macao": {
+      "word": "audio/teach/en_w_58.mp3?v=3",
+      "sent": "audio/teach/en_s_58.mp3?v=3"
+    },
+    "school": {
+      "word": "audio/teach/en_w_59.mp3?v=3",
+      "sent": "audio/teach/en_s_59.mp3?v=3"
+    },
+    "bridge": {
+      "word": "audio/teach/en_w_60.mp3?v=3",
+      "sent": "audio/teach/en_s_60.mp3?v=3"
+    },
+    "cage": {
+      "word": "audio/teach/en_w_61.mp3?v=3",
+      "sent": "audio/teach/en_s_61.mp3?v=3"
+    },
+    "queen": {
+      "word": "audio/teach/en_w_62.mp3?v=3",
+      "sent": "audio/teach/en_s_62.mp3?v=3"
+    },
+    "giant": {
+      "word": "audio/teach/en_w_63.mp3?v=3",
+      "sent": "audio/teach/en_s_63.mp3?v=3"
+    },
+    "treasure": {
+      "word": "audio/teach/en_w_64.mp3?v=3",
+      "sent": "audio/teach/en_s_64.mp3?v=3"
+    }
+  }
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>喵星三寶識字大冒險｜中英文進階學習與複習測驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261208j" />
+</head>
+<body>
+  <div class="sky-decorations" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="sun-glow"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <button id="btn-home" class="pill-btn home-btn hidden" aria-label="返回主頁">
+          <span class="btn-icon">🏠</span>
+          <span class="btn-label">主頁</span>
+        </button>
+        <div class="star-badge" title="累積星星">
+          <span class="star-icon">⭐</span>
+          <span id="star-count">0</span>
+        </div>
+        <div class="honey-badge" id="honey-badge" title="蜂蜜積分（用嚟買貓貓零食同靚衫）">
+          <span class="honey-icon">🍯</span>
+          <span id="honey-count">0</span>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <button id="btn-playroom" class="pill-btn playroom-nav-btn" title="進入貓貓陪玩樂園（換裝展示・互動放鬆）">
+          <span class="btn-icon">🐾</span>
+          <span class="btn-label">貓貓樂園</span>
+        </button>
+        <button id="btn-sound-toggle" class="pill-btn sound-btn" title="開關音效與廣東話配音">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-stickers" class="pill-btn sticker-btn" title="打開我的字卡貼紙簿">
+          <span class="btn-icon">📒</span>
+          <span class="btn-label">字卡簿</span>
+        </button>
+        <button id="btn-parent" class="pill-btn parent-btn" title="家長區與自訂字詞">
+          <span class="btn-icon">👨‍👩‍👧</span>
+          <span class="btn-label">家長區</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-banner">
+        <div class="mascot-col">
+          <div class="mascot-stage" id="home-mascot"></div>
+          <div id="cat-switcher" class="cat-switcher" aria-label="切換陪伴貓貓"></div>
+          <button id="btn-wardrobe" class="wardrobe-open-btn">🎒 貓貓衣櫃 / 零食屋</button>
+        </div>
+        <div class="hero-speech">
+          <div class="speech-bubble" id="home-greeting">
+            <p id="home-greeting-line">喵～我係<strong>隊長</strong> 🐱 歡迎來到<strong>中英文識字大冒險</strong>！</p>
+            <p>揀好想去「中文識字區」定「英文生字區」，一齊按主題同難度學新字同挑戰小測驗啦！</p>
+            <div class="hero-inline-actions">
+              <button id="btn-replay-greeting" class="mini-speak-btn" aria-label="播放歡迎語音">🔊 聽歡迎語音</button>
+              <span class="diff-pill-note" id="home-library-note">🎙️ 廣東話真人配音｜中文 68 組詞語・英文 65 個生字</span>
+            </div>
+          </div>
+
+          <div class="hero-bottom-row">
+            <h1 class="game-title">喵星三寶識字大冒險</h1>
+            <div class="zone-tabs" role="tablist" aria-label="學習區域切換">
+              <button id="tab-zone-zh" class="zone-tab active" role="tab" aria-selected="true" data-zone="zh">
+                🏮 中文識字區
+              </button>
+              <button id="tab-zone-en" class="zone-tab" role="tab" aria-selected="false" data-zone="en">
+                🔤 英文生字區
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHINESE ZONE -->
+      <section id="zone-zh" class="zone-zh-wrap" aria-label="中文識字關卡">
+        <div class="learning-path-bar">
+          <span>🎯 建議學習路線：</span>
+          <strong>1️⃣ 識字學堂／學寫字</strong>
+          <span>➡️</span>
+          <strong>2️⃣ 拼詞 / 辨詞 / 部首 (由淺入深)</strong>
+          <span>➡️</span>
+          <strong>3️⃣ 溫故知新小測驗</strong>
+        </div>
+
+        <div class="curriculum-filter-card" id="zh-filter-bar">
+          <div class="filter-group-row" id="zh-category-pills" aria-label="選擇中文詞語種類"></div>
+          <div class="filter-group-row" id="zh-level-pills" aria-label="選擇中文難度分級"></div>
+        </div>
+
+        <div class="step1-featured-grid cols-3">
+          <button class="mode-card mode-teach-featured" data-mode="learn">
+            <div class="teach-featured-left">
+              <div class="mode-badge">Step 1A · 識字學堂 📖</div>
+              <h2>中文生字學堂</h2>
+              <p>學齊 <strong>68 個主題詞語</strong>：圖卡＋粵語／國語雙語配音、解釋同例句！</p>
+            </div>
+            <div class="teach-featured-right">
+              <div class="teach-preview-box">🐛 昆蟲</div>
+              <span class="play-chip">開始識字！▶</span>
+            </div>
+          </button>
+
+          <button class="mode-card mode-teach-featured mode-write-featured" data-mode="write">
+            <div class="teach-featured-left">
+              <div class="mode-badge">Step 1B · 學寫字專區 ✍️</div>
+              <h2>筆順學寫字</h2>
+              <p>專練 <strong>吹 吃 唱 姐 妹 好 你 們</strong>，田字格動畫同跟住寫！</p>
+            </div>
+            <div class="teach-featured-right">
+              <div class="teach-preview-box write-preview-box">吹・好</div>
+              <span class="play-chip">跟住寫字！▶</span>
+            </div>
+          </button>
+
+          <button class="mode-card mode-teach-featured mode-zh-picture" data-mode="zh-picture">
+            <div class="teach-featured-left">
+              <div class="mode-badge">Step 1C · 圖卡認詞 🖼️</div>
+              <h2>看圖聽音識詞</h2>
+              <p>睇可愛圖畫同聽廣東話提示，搵出正確中文詞語，記字更快更開心！</p>
+            </div>
+            <div class="teach-featured-right">
+              <div class="teach-preview-box zh-pic-preview-box">🚒 消防員</div>
+              <span class="play-chip">睇圖認字！▶</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="mode-grid mode-grid-4">
+          <button class="mode-card mode-builder" data-mode="builder">
+            <div class="mode-badge">Step 2 · 練習一（單字組詞）</div>
+            <div class="mode-art">保 ➕ 護 ➡️ 保護</div>
+            <h2>詞語拼拼樂</h2>
+            <p>聽讀音同解釋，從單字卡順次序拼出 2–3 字完整詞語，難度循序漸進！</p>
+            <span class="play-chip">拼詞挑戰！▶</span>
+          </button>
+
+          <button class="mode-card mode-vocab" data-mode="vocab">
+            <div class="mode-badge">Step 2 · 練習二（詞義辨識）</div>
+            <div class="mode-art">🔎 昆蟲 / 植物 / 生態</div>
+            <h2>看意辨詞大挑戰</h2>
+            <p>睇解釋同例句填空，喺 4 個詞語中揀出正確答案，考驗理解能力！</p>
+            <span class="play-chip">出發玩！▶</span>
+          </button>
+
+          <button class="mode-card mode-radical" data-mode="radical">
+            <div class="mode-badge">Step 2 · 練習三（部首家族）</div>
+            <div class="mode-art">🚂 口➕ 吹・吃・唱</div>
+            <h2>部首小火車</h2>
+            <p>認識「口、女、亻、氵、宀、訁、木、心、虫」部首家族，邊玩邊記住字形！</p>
+            <span class="play-chip">出發玩！▶</span>
+          </button>
+
+          <button class="mode-card mode-review" data-mode="review">
+            <div class="mode-badge">Step 3 · 考核模式 ⭐</div>
+            <div class="mode-art">📝 複習 ＋ 成績單</div>
+            <h2>中文溫故知新小測驗</h2>
+            <p>專考學過嘅詞語或按種類自選抽考，無提示考試，即時出成績單同重溫錯題！</p>
+            <span class="play-chip">開始考核！▶</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ENGLISH ZONE -->
+      <section id="zone-en" class="zone-en-wrap hidden" aria-label="英文生字關卡">
+        <div class="en-toolbar">
+          <span class="en-toolbar-info" id="en-toolbar-info">🔤 目前收錄 65 個英文生字（支援隨時加入你嘅自訂英文生字表）</span>
+          <button id="btn-open-en-import" class="en-import-btn">➕ 匯入 / 管理英文生字表</button>
+        </div>
+
+        <div class="curriculum-filter-card is-en" id="en-filter-bar">
+          <div class="filter-group-row" id="en-category-pills" aria-label="Select English topic category"></div>
+          <div class="filter-group-row" id="en-level-pills" aria-label="Select English difficulty level"></div>
+        </div>
+
+        <div class="step1-featured-grid">
+          <button class="mode-card mode-teach-featured mode-teach-en" data-mode="en-learn">
+            <div class="teach-featured-left">
+              <div class="mode-badge">Step 1 · English Teaching 📖</div>
+              <h2>英文生字學堂（圖卡＋雙語發音）</h2>
+              <p>逐個生字睇<strong>專屬圖卡</strong>、聽<strong>英文＋粵語讀音</strong>、拼讀拆解同例句！</p>
+            </div>
+            <div class="teach-featured-right">
+              <div class="teach-preview-box en-preview-box">🐦 bird</div>
+              <span class="play-chip">Learn Words! ▶</span>
+            </div>
+          </button>
+
+          <button class="mode-card mode-teach-featured mode-en-picture" data-mode="en-picture">
+            <div class="teach-featured-left">
+              <div class="mode-badge">Step 2A · Picture Match 🖼️</div>
+              <h2>聽音看圖配對（聽英文搵圖卡）</h2>
+              <p>聽住生字讀音，從 4 張可愛圖卡中揀出啱嗰張，邊玩邊記住 65 個生字！</p>
+            </div>
+            <div class="teach-featured-right">
+              <div class="teach-preview-box en-pic-preview-box">🎧 ➔ 🐼</div>
+              <span class="play-chip">Play Pictures! ▶</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="mode-grid mode-grid-4">
+          <button class="mode-card mode-en-listen" data-mode="en-listen">
+            <div class="mode-badge">English 1 · Context</div>
+            <div class="mode-art">🔎 fish ／ dolphin</div>
+            <h2>詞義與例句認字</h2>
+            <p>睇中文解釋同英文例句填空，從 4 個同主題英文生字中揀出正確單字！</p>
+            <span class="play-chip">Let's Go! ▶</span>
+          </button>
+
+          <button class="mode-card mode-en-spell" data-mode="en-spell">
+            <div class="mode-badge">English 2 · Spelling</div>
+            <div class="mode-art">🔤 b + i + r + d</div>
+            <h2>字母串字拼拼樂</h2>
+            <p>睇中文意思同英文例句，順次序揀字母卡串出正確英文串法！</p>
+            <span class="play-chip">Let's Spell! ▶</span>
+          </button>
+
+          <button class="mode-card mode-en-translate" data-mode="en-translate">
+            <div class="mode-badge">English 3 · Matching</div>
+            <div class="mode-art">🐼 熊貓 ➔ panda</div>
+            <h2>圖文互譯配對</h2>
+            <p>睇可愛圖卡同中文意思配對正確英文生字，加深圖文＋中英連結！</p>
+            <span class="play-chip">Let's Match! ▶</span>
+          </button>
+
+          <button class="mode-card mode-en-review" data-mode="en-review">
+            <div class="mode-badge">English Quiz · 考核 ⭐</div>
+            <div class="mode-art">📝 English Test ＋ Report</div>
+            <h2>英文溫故知新小測驗</h2>
+            <p>專考已學或自選嘅英文生字，混合聽音、串字、中英配對無提示考試，即時出成績單！</p>
+            <span class="play-chip">Start Quiz! ▶</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- CAT PLAYROOM SCREEN (2.5D Free-Roaming Relaxation & Dress-up Showcase) -->
+    <main id="screen-playroom" class="screen" aria-label="貓貓陪玩區">
+      <div class="playroom-top-strip">
+        <div>
+          <h2 class="playroom-title">🐾 喵星三寶自由陪玩樂園</h2>
+          <p class="playroom-sub">隊長、表妹同表弟會自己喺房間周圍散步、梳毛、瞓覺！揀玩具或直接摸佢哋，會有即時動作反應～</p>
+        </div>
+        <div class="playroom-top-actions">
+          <button id="btn-playroom-wardrobe" class="wardrobe-open-btn playroom-wardrobe-btn">👗 貓貓衣櫃 / 零食屋</button>
+        </div>
+      </div>
+
+      <div class="playroom-wish-bar" id="playroom-wish-bar">
+        <div class="wish-text-row">
+          <span class="wish-title" id="wish-title">💖 今日陪玩親密度：摸摸或玩玩具滿 5 次送 +2 🍯</span>
+          <span class="wish-count-pill" id="wish-count-pill">0 / 5</span>
+        </div>
+        <div class="wish-track" aria-hidden="true">
+          <div class="wish-fill" id="wish-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <section class="playroom-arena" id="playroom-arena" aria-label="貓貓自由活動房間">
+        <!-- 2.5D Room Environment -->
+        <div class="arena-wall" aria-hidden="true">
+          <div class="playroom-window">
+            <div class="window-sun"></div>
+            <div class="window-cloud"></div>
+          </div>
+          <div class="window-sunbeam"></div>
+        </div>
+        <div class="arena-floor" aria-hidden="true">
+          <div class="playroom-rug"></div>
+          <div class="playroom-cushion">
+            <span class="cushion-icon">💤</span>
+          </div>
+          <div class="playroom-cattree">
+            <svg viewBox="0 0 130 170" class="cattree-svg">
+              <ellipse cx="65" cy="160" rx="52" ry="9" fill="rgba(110,70,30,0.18)"/>
+              <rect x="18" y="144" width="94" height="16" rx="8" fill="#d99b62" stroke="#78461e" stroke-width="3"/>
+              <rect x="42" y="86" width="16" height="60" rx="4" fill="#c9884d" stroke="#78461e" stroke-width="3"/>
+              <rect x="74" y="48" width="14" height="98" rx="4" fill="#c9884d" stroke="#78461e" stroke-width="3"/>
+              <rect x="16" y="76" width="66" height="15" rx="7.5" fill="#f7cf92" stroke="#78461e" stroke-width="3"/>
+              <rect x="52" y="36" width="66" height="15" rx="7.5" fill="#ffe1b0" stroke="#78461e" stroke-width="3"/>
+              <circle cx="85" cy="122" r="14" fill="#ffb8c6" stroke="#78461e" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="playroom-bowl">🐟</div>
+        </div>
+
+        <!-- Dynamic Floor Ripples & Interactive Toys -->
+        <div id="playroom-effects-layer" class="playroom-effects-layer" aria-hidden="true"></div>
+        <!-- Free-Roaming 2.5D Cats Layer -->
+        <div id="playroom-actors-layer" class="playroom-actors-layer"></div>
+        <!-- Active Pointer Toy (Laser / Wand) -->
+        <div id="playroom-pointer-prop" class="playroom-pointer-prop hidden" aria-hidden="true"></div>
+      </section>
+
+      <div class="playroom-dock">
+        <div class="playroom-panel">
+          <h3>🧸 即時互動模式（郁動滑鼠或點擊地板同貓貓玩！）</h3>
+          <div class="toy-buttons-row">
+            <button class="toy-btn active" data-toy="free" type="button">🐾 自由點按 / 呼喚</button>
+            <button class="toy-btn" data-toy="laser" type="button">🔴 雷射筆追逐</button>
+            <button class="toy-btn" data-toy="wand" type="button">🪶 逗貓棒飛撲</button>
+            <button class="toy-btn" data-toy="yarn" type="button">🧶 丟毛線球</button>
+            <button class="toy-btn" data-toy="catnip" type="button">🌿 放貓草抱枕</button>
+          </div>
+          <p id="playroom-activity-log" class="playroom-activity-log">💡 點擊任何一隻貓貓可以直接摸頭跳起；點空地會呼喚最近嘅貓貓行過嚟！</p>
+        </div>
+
+        <div class="playroom-panel playroom-focus-panel">
+          <div class="playroom-focus-head">
+            <h3 id="playroom-focus-title">🐱 目前主角：隊長</h3>
+            <span id="playroom-focus-outfit" class="cat-target-pill">未穿貓衣服</span>
+          </div>
+          <div id="playroom-focus-status" class="playroom-focus-status">狀態：自由探索中</div>
+          <div class="playroom-quick-actions" id="playroom-quick-actions"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- GAMEPLAY SCREEN -->
+    <main id="screen-game" class="screen">
+      <div class="game-hud">
+        <div class="mode-pill" id="hud-mode-name">雙字詞拼拼樂</div>
+        <div class="progress-track" aria-label="關卡進度">
+          <div class="progress-dots" id="progress-dots"></div>
+        </div>
+        <div class="round-counter" id="hud-round-text">1 / 12</div>
+      </div>
+
+      <section class="game-board" id="game-board"></section>
+    </main>
+
+    <!-- ROUND COMPLETE SCREEN -->
+    <main id="screen-complete" class="screen">
+      <div class="complete-card">
+        <div class="confetti-burst" id="confetti-burst" aria-hidden="true"></div>
+        <div class="trophy-mascot" id="complete-mascot"></div>
+        <h2 class="complete-title" id="complete-title">好叻呀！過關成功！🎉</h2>
+        <p class="complete-subtitle" id="complete-summary">你今次學識咗 6 個新字詞！</p>
+
+        <div class="reward-box" id="reward-box">
+          <div class="reward-sticker" id="reward-sticker">🌟</div>
+          <div class="reward-text">
+            <span class="reward-label" id="reward-label">獲得新貼紙</span>
+            <strong id="reward-sticker-name">閃亮小星星</strong>
+          </div>
+        </div>
+
+        <div id="review-report-box" class="review-report-box hidden"></div>
+
+        <div class="learned-recap" id="learned-recap"></div>
+
+        <div class="complete-actions" id="complete-actions">
+          <button id="btn-goto-practice" class="big-action-btn primary hidden">🎮 趁熱打鐵：做練習題！</button>
+          <button id="btn-goto-quiz" class="big-action-btn warn hidden">📝 即刻小測驗考下自己！</button>
+          <button id="btn-play-again" class="big-action-btn primary">🔄 再玩一局</button>
+          <button id="btn-retry-weak" class="big-action-btn warn hidden">🔁 重考未熟字詞</button>
+          <button id="btn-back-home" class="big-action-btn secondary">🏠 揀其他關卡</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- STICKER & WORD BOOK MODAL -->
+  <div id="modal-stickers" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="stickers-title">
+    <div class="modal-backdrop" data-close="modal-stickers"></div>
+    <div class="modal-card modal-wide">
+      <button class="modal-close" data-close="modal-stickers" aria-label="關閉">✕</button>
+      <h2 id="stickers-title">📒 我的字卡貼紙簿（中英文）</h2>
+      <p class="modal-desc">撳一撳任何一張字卡可以聽讀音同解釋；「已學過嘅字詞」可以直接開考測驗！</p>
+
+      <h3 class="section-heading">🏆 已收集貼紙 (<span id="sticker-earned-count">0</span> / <span id="sticker-total-count">8</span>)</h3>
+      <div id="sticker-shelf" class="sticker-shelf"></div>
+
+      <div class="section-heading-row">
+        <h3 class="section-heading">🏮 已學中文詞語 (<span id="word-earned-count">0</span>)</h3>
+        <button id="btn-quiz-learned-from-book" class="mini-quiz-btn">📝 立即考中文</button>
+      </div>
+      <div id="word-collection" class="word-collection"></div>
+
+      <div class="section-heading-row">
+        <h3 class="section-heading">🔤 已學英文生字 (<span id="en-word-earned-count">0</span>)</h3>
+        <button id="btn-quiz-en-from-book" class="mini-quiz-btn en-quiz-btn">📝 立即考英文</button>
+      </div>
+      <div id="en-word-collection" class="word-collection"></div>
+
+      <h3 class="section-heading">📚 全部中文詞庫 (<span id="vocab-library-count">0</span> 組)</h3>
+      <div id="vocab-library-grid" class="word-collection"></div>
+
+      <h3 class="section-heading">🔠 全部英文生字 (<span id="en-library-count">0</span> 個)</h3>
+      <div id="en-library-grid" class="word-collection"></div>
+    </div>
+  </div>
+
+  <!-- WARDROBE & FEEDING MODAL -->
+  <div id="modal-wardrobe" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wardrobe-title">
+    <div class="modal-backdrop" data-close="modal-wardrobe"></div>
+    <div class="modal-card modal-wide wardrobe-modal-card">
+      <button class="modal-close" data-close="modal-wardrobe" aria-label="關閉">✕</button>
+      <div class="wardrobe-header-row">
+        <h2 id="wardrobe-title">🐟 貓貓衣櫃與零食屋</h2>
+        <div class="honey-badge">
+          <span class="honey-icon">🍯</span>
+          <span id="modal-honey-count">0</span>
+        </div>
+      </div>
+
+      <div class="wardrobe-stage">
+        <div class="wardrobe-bear-box" id="wardrobe-bear-preview"></div>
+        <div class="wardrobe-speech-col">
+          <div id="wardrobe-cat-switcher" class="cat-switcher modal-cat-switcher" aria-label="喺衣櫃切換貓貓"></div>
+          <div class="wardrobe-speech" id="wardrobe-bear-msg">
+            答對題目可以賺取 🍯 蜂蜜，用嚟買美味貓零食同幫隊長、表妹、表弟扮靚靚呀！
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading-row">
+        <h3 class="section-heading">🐟 貓貓零食屋（請貓貓食好嘢）</h3>
+        <span id="feed-cat-target-label" class="cat-target-pill">目前主角：隊長</span>
+      </div>
+      <div id="wardrobe-snacks-grid" class="snacks-grid"></div>
+
+      <h3 class="section-heading">👗 貓貓衣服商店（6 套專屬靚衫・解鎖後 3 隻貓通用）</h3>
+      <div id="wardrobe-shop-grid" class="shop-grid outfit-shop-grid"></div>
+
+      <h3 class="section-heading">🕶️ 精緻配飾（自由配搭）</h3>
+      <div id="wardrobe-acc-grid" class="shop-grid"></div>
+
+      <div class="wardrobe-footer-egg">
+        <button id="btn-test-add-honey" class="tiny-egg-btn" title="家長測試專用">測試 +10 🍯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARENT GUIDE & CUSTOM WORDS MODAL -->
+  <div id="modal-parent" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="parent-title">
+    <div class="modal-backdrop" data-close="modal-parent"></div>
+    <div class="modal-card modal-wide">
+      <button class="modal-close" data-close="modal-parent" aria-label="關閉">✕</button>
+      <h2 id="parent-title">👨‍👩‍👧 家長區：中英文自訂字詞與測驗管理</h2>
+      <div class="parent-content">
+        <div class="tip-block">
+          <h3>🔤 英文生字表匯入（隨時加入／取代預設字詞）</h3>
+          <p class="custom-hint">每行一個生字，支援 <code>word - 中文意思</code>（例如 <code>galaxy - 星系</code>）或純英文生字（用空格、逗號或換行隔開）。</p>
+          <textarea id="custom-en-input" class="custom-words-textarea" rows="4" placeholder="例如：&#10;galaxy - 星系&#10;planet - 行星&#10;gravity - 地心吸力&#10;或者直接輸入：apple, banana, rainbow"></textarea>
+          <label class="replace-checkbox">
+            <input type="checkbox" id="chk-replace-en-defaults" />
+            <span>只使用我自訂嘅英文生字（隱藏系統預設 65 個生字）</span>
+          </label>
+          <div class="custom-actions">
+            <button id="btn-save-custom-en" class="save-custom-btn en-save-btn">💾 儲存英文生字表</button>
+            <span id="custom-en-status" class="custom-status"></span>
+          </div>
+        </div>
+
+        <div class="tip-block">
+          <h3>🏮 中文自訂補充字詞</h3>
+          <p class="custom-hint">輸入想練習或考核嘅中文詞語（用空格、逗號或換行隔開），儲存後會自動加入中文詞庫！</p>
+          <textarea id="custom-words-input" class="custom-words-textarea" rows="3" placeholder="例如：善良 誠實 堅持 合作 謙虛 感恩"></textarea>
+          <div class="custom-actions">
+            <button id="btn-save-custom-words" class="save-custom-btn">💾 儲存中文自訂字詞</button>
+            <span id="custom-words-status" class="custom-status"></span>
+          </div>
+        </div>
+
+        <div class="tip-block parent-actions">
+          <button id="btn-reset-progress" class="danger-outline-btn">🗑️ 重設星星、貼紙與所有已學紀錄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261208j"></script>
+</body>
+</html>
