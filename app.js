@@ -1900,7 +1900,7 @@ function updateTopBarUI() {
     els.homeLibraryNote.textContent = `🎙️ 廣東話真人配音｜中文 ${zhTotal} 組詞語・英文 ${enPool.length} 個生字`;
   }
   if (els.enToolbarInfo) {
-    els.enToolbarInfo.textContent = `🔤 目前共有 ${enPool.length} 個英文生字（已學 ${enLearned} 個）`;
+    els.enToolbarInfo.textContent = `🔤 共 ${enPool.length} 字（已學 ${enLearned}）`;
   }
 }
 
@@ -1966,51 +1966,19 @@ function getLevelMeta(level, isEn = false) {
 function renderMetaBadgesHTML(item, isEn = false) {
   if (!item) return '';
   const catLabel = getCategoryLabel(item.category || 'custom', isEn);
-  const lm = getLevelMeta(item.level || 2, isEn);
   return `
     <div class="meta-badges-row">
       <span class="cat-tag-pill">${catLabel}</span>
-      <span class="level-tag-pill lv-${lm.lv}">${lm.label}</span>
     </div>
   `;
 }
 
-function filterAndOrderByLevel(pool, category = 'all', levelMode = 'progressive', limit = ROUND_SIZE) {
+function filterAndOrderByLevel(pool, category = 'all', _levelMode = 'all', limit = ROUND_SIZE) {
   let filtered = category && category !== 'all'
     ? pool.filter((it) => it.category === category)
     : [...pool];
   if (filtered.length === 0) filtered = [...pool];
-
-  if (levelMode === '1' || levelMode === '2' || levelMode === '3') {
-    const lvNum = Number(levelMode);
-    const byLv = filtered.filter((it) => (Number(it.level) || 2) === lvNum);
-    const chosen = byLv.length > 0 ? byLv : filtered;
-    return shuffle(chosen).slice(0, Math.min(limit, chosen.length));
-  }
-
-  // Progressive Lv.1 -> Lv.2 -> Lv.3 ordering
-  const lv1 = shuffle(filtered.filter((it) => (Number(it.level) || 2) === 1));
-  const lv2 = shuffle(filtered.filter((it) => (Number(it.level) || 2) === 2));
-  const lv3 = shuffle(filtered.filter((it) => (Number(it.level) || 2) === 3));
-
-  const targetCount = Math.min(limit, filtered.length);
-  const picked = [];
-  const takeFrom = (arr, n) => {
-    for (let i = 0; i < n && arr.length > 0 && picked.length < targetCount; i++) {
-      picked.push(arr.shift());
-    }
-  };
-  const perTier = Math.max(1, Math.floor(targetCount / 3));
-  takeFrom(lv1, perTier);
-  takeFrom(lv2, perTier);
-  takeFrom(lv3, targetCount - picked.length);
-  // Fill remainder while preserving Lv.1 -> Lv.2 -> Lv.3 progression
-  const leftover = [...lv1, ...lv2, ...lv3];
-  while (picked.length < targetCount && leftover.length > 0) {
-    picked.push(leftover.shift());
-  }
-  picked.sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2));
-  return picked;
+  return shuffle(filtered).slice(0, Math.min(limit, filtered.length));
 }
 
 function renderHomeCurriculumFilters() {
@@ -2018,81 +1986,47 @@ function renderHomeCurriculumFilters() {
   const enPool = getAllEnglishPool();
 
   const zhCatWrap = document.getElementById('zh-category-pills');
-  const zhLvWrap = document.getElementById('zh-level-pills');
-  if (zhCatWrap && zhLvWrap) {
+  if (zhCatWrap) {
     const zhCats = state.customWords.length > 0
       ? [...ZH_CATEGORIES, { id: 'custom', label: '✨ 家長自訂' }]
       : ZH_CATEGORIES;
-    zhCatWrap.innerHTML = `<span class="filter-label">📂 中文種類：</span>` + zhCats.map((c) => {
-      const cnt = c.id === 'all' ? zhPool.length : zhPool.filter((it) => it.category === c.id).length;
-      return `<button type="button" class="filter-pill ${state.zhCategory === c.id ? 'active' : ''}" data-zh-cat="${c.id}">${c.label} (${cnt})</button>`;
-    }).join('');
-    zhCatWrap.querySelectorAll('[data-zh-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        playPopSfx();
-        state.zhCategory = btn.dataset.zhCat;
-        saveProgress();
-        renderHomeCurriculumFilters();
-      });
-    });
-
-    const zhLevels = [
-      { id: 'progressive', label: '📈 循序漸進 (Lv.1→3)' },
-      { id: '1', label: '⭐ Lv.1 基礎' },
-      { id: '2', label: '⭐⭐ Lv.2 進階' },
-      { id: '3', label: '⭐⭐⭐ Lv.3 挑戰' }
-    ];
-    zhLvWrap.innerHTML = `<span class="filter-label">🎯 難度分級：</span>` + zhLevels.map((l) => `
-      <button type="button" class="filter-pill is-level ${state.zhLevel === l.id ? 'active' : ''}" data-zh-lv="${l.id}">${l.label}</button>
-    `).join('');
-    zhLvWrap.querySelectorAll('[data-zh-lv]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        playPopSfx();
-        state.zhLevel = btn.dataset.zhLv;
-        saveProgress();
-        renderHomeCurriculumFilters();
-      });
+    zhCatWrap.innerHTML = `
+      <label class="filter-label" for="sel-zh-cat">📂 主題：</label>
+      <select id="sel-zh-cat" class="filter-select" aria-label="選擇中文詞語種類">
+        ${zhCats.map((c) => {
+          const cnt = c.id === 'all' ? zhPool.length : zhPool.filter((it) => it.category === c.id).length;
+          return `<option value="${c.id}" ${state.zhCategory === c.id ? 'selected' : ''}>${c.label} (${cnt})</option>`;
+        }).join('')}
+      </select>
+    `;
+    document.getElementById('sel-zh-cat').addEventListener('change', (e) => {
+      playPopSfx();
+      state.zhCategory = e.target.value;
+      saveProgress();
     });
   }
 
   const enCatWrap = document.getElementById('en-category-pills');
-  const enLvWrap = document.getElementById('en-level-pills');
-  if (enCatWrap && enLvWrap) {
+  if (enCatWrap) {
     const hasEnCustom = enPool.some((it) => !it.category);
     const enCats = hasEnCustom
       ? [...EN_CATEGORIES, { id: 'custom', label: '✨ Custom' }]
       : EN_CATEGORIES;
-    enCatWrap.innerHTML = `<span class="filter-label">📂 Topic：</span>` + enCats.map((c) => {
-      const cnt = c.id === 'all'
-        ? enPool.length
-        : enPool.filter((it) => (it.category || 'custom') === c.id).length;
-      return `<button type="button" class="filter-pill is-en ${state.enCategory === c.id ? 'active' : ''}" data-en-cat="${c.id}">${c.label} (${cnt})</button>`;
-    }).join('');
-    enCatWrap.querySelectorAll('[data-en-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        playPopSfx();
-        state.enCategory = btn.dataset.enCat;
-        saveProgress();
-        renderHomeCurriculumFilters();
-      });
-    });
-
-    const enLevels = [
-      { id: 'progressive', label: '📈 Lv.1→3 漸進' },
-      { id: '1', label: '⭐ Lv.1 Easy' },
-      { id: '2', label: '⭐⭐ Lv.2 Medium' },
-      { id: '3', label: '⭐⭐⭐ Lv.3 Hard' }
-    ];
-    enLvWrap.innerHTML = `<span class="filter-label">🎯 Level：</span>` + enLevels.map((l) => `
-      <button type="button" class="filter-pill is-level ${state.enLevel === l.id ? 'active' : ''}" data-en-lv="${l.id}">${l.label}</button>
-    `).join('');
-    enLvWrap.querySelectorAll('[data-en-lv]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        playPopSfx();
-        state.enLevel = btn.dataset.enLv;
-        saveProgress();
-        renderHomeCurriculumFilters();
-      });
+    enCatWrap.innerHTML = `
+      <label class="filter-label" for="sel-en-cat">📂 Topic：</label>
+      <select id="sel-en-cat" class="filter-select is-en" aria-label="Select English topic category">
+        ${enCats.map((c) => {
+          const cnt = c.id === 'all'
+            ? enPool.length
+            : enPool.filter((it) => (it.category || 'custom') === c.id).length;
+          return `<option value="${c.id}" ${state.enCategory === c.id ? 'selected' : ''}>${c.label} (${cnt})</option>`;
+        }).join('')}
+      </select>
+    `;
+    document.getElementById('sel-en-cat').addEventListener('change', (e) => {
+      playPopSfx();
+      state.enCategory = e.target.value;
+      saveProgress();
     });
   }
 }
@@ -2150,6 +2084,62 @@ function buildEnLearnQuestions(topic) {
   );
 }
 
+function buildZhPracticeQuestions(customItems = null) {
+  if (customItems && customItems.length > 0) {
+    const types = ['zh-picture', 'builder', 'vocab'];
+    return shuffle(customItems).slice(0, Math.min(ROUND_SIZE, customItems.length)).map((item, idx) => {
+      let pType = types[idx % types.length];
+      if (pType === 'builder') {
+        const len = Array.from(item.word).length;
+        if (len < 2 || len > 3) pType = idx % 2 === 0 ? 'zh-picture' : 'vocab';
+      }
+      return { ...item, _practiceType: pType };
+    });
+  }
+
+  const allPool = getAllVocabPool();
+  const includeRadical = state.zhCategory === 'all';
+  const radCount = includeRadical ? Math.min(3, RADICAL_QUESTIONS.length) : 0;
+  const vocabTarget = ROUND_SIZE - radCount;
+  const vocabPicked = filterAndOrderByLevel(allPool, state.zhCategory, state.zhLevel, vocabTarget);
+  const vocabTypes = ['zh-picture', 'builder', 'vocab'];
+  const taggedVocab = vocabPicked.map((item, idx) => {
+    let pType = vocabTypes[idx % vocabTypes.length];
+    if (pType === 'builder') {
+      const len = Array.from(item.word).length;
+      if (len < 2 || len > 3) pType = idx % 2 === 0 ? 'zh-picture' : 'vocab';
+    }
+    return { ...item, _practiceType: pType };
+  });
+
+  if (!includeRadical) return taggedVocab;
+
+  const radPicked = shuffle(RADICAL_QUESTIONS).slice(0, radCount).map((r) => ({ ...r, _practiceType: 'radical' }));
+  const combined = [];
+  for (let i = 0; i < Math.max(taggedVocab.length, radPicked.length * 3); i++) {
+    if (i < taggedVocab.length) combined.push(taggedVocab[i]);
+    if (i % 3 === 2 && radPicked.length > 0) combined.push(radPicked.shift());
+  }
+  while (radPicked.length > 0) combined.push(radPicked.shift());
+  return combined.slice(0, ROUND_SIZE);
+}
+
+function buildEnPracticeQuestions(customItems = null) {
+  const pool = (customItems || getAllEnglishPool()).map((it) => ({ ...it, category: it.category || 'custom' }));
+  const picked = customItems
+    ? shuffle(pool).slice(0, Math.min(ROUND_SIZE, pool.length))
+    : filterAndOrderByLevel(pool, state.enCategory, state.enLevel, ROUND_SIZE);
+  const enTypes = ['en-picture', 'en-listen', 'en-spell', 'en-translate'];
+  return picked.map((item, idx) => {
+    let pType = enTypes[idx % enTypes.length];
+    if (pType === 'en-spell') {
+      const cleanLen = item.word.replace(/\s+/g, '').length;
+      if (cleanLen < 2 || cleanLen > 14) pType = 'en-picture';
+    }
+    return { ...item, _practiceType: pType };
+  });
+}
+
 function startMode(mode, customItems = null) {
   playedWelcomeOnce = true;
   unlockAudioForSafari();
@@ -2179,14 +2169,20 @@ function startMode(mode, customItems = null) {
   }
 
   if (mode === 'learn') {
-    els.hudModeName.textContent = '📖 中文識字學堂（按主題＋難度）';
+    els.hudModeName.textContent = '📖 中文識字學堂';
     state.sessionLearnedZh = [];
     state.questions = customItems || buildZhLearnQuestions(state.learnTopic);
+  } else if (mode === 'zh-practice') {
+    els.hudModeName.textContent = '🎮 中文綜合闖關練習';
+    state.questions = buildZhPracticeQuestions(customItems);
+  } else if (mode === 'en-practice') {
+    els.hudModeName.textContent = '🎮 英文綜合闖關練習';
+    state.questions = buildEnPracticeQuestions(customItems);
   } else if (mode === 'write') {
     els.hudModeName.textContent = '✍️ 筆順學寫字專區';
     state.questions = customItems || [...WRITE_CHAR_BANK];
   } else if (mode === 'en-learn') {
-    els.hudModeName.textContent = '📖 英文生字學堂（按主題＋難度）';
+    els.hudModeName.textContent = '📖 英文生字學堂';
     state.sessionLearnedEn = [];
     state.questions = customItems || buildEnLearnQuestions(state.enLearnTopic);
   } else if (mode === 'zh-picture') {
@@ -2259,6 +2255,32 @@ function renderCurrentQuestion() {
 
   if (state.currentMode === 'learn') {
     renderZhLearnStep();
+  } else if (state.currentMode === 'zh-practice') {
+    const q = state.questions[state.qIndex];
+    const subLabels = {
+      'zh-picture': '🖼️ 中文闖關 · 看圖聽音識詞',
+      builder: '🧩 中文闖關 · 詞語拼拼樂',
+      vocab: '🔎 中文闖關 · 看意辨詞',
+      radical: '🚂 中文闖關 · 部首小火車'
+    };
+    els.hudModeName.textContent = subLabels[q._practiceType] || '🎮 中文綜合闖關練習';
+    if (q._practiceType === 'radical') renderRadicalQuestion();
+    else if (q._practiceType === 'builder') renderBuilderQuestion(false);
+    else if (q._practiceType === 'zh-picture') renderZhPictureQuestion(false);
+    else renderVocabQuestion(false);
+  } else if (state.currentMode === 'en-practice') {
+    const q = state.questions[state.qIndex];
+    const subLabels = {
+      'en-picture': '🖼️ 英文闖關 · 聽音看圖配對',
+      'en-listen': '🔎 英文闖關 · 詞義例句認字',
+      'en-spell': '🔤 英文闖關 · 字母串字拼拼樂',
+      'en-translate': '🔄 英文闖關 · 圖文互譯配對'
+    };
+    els.hudModeName.textContent = subLabels[q._practiceType] || '🎮 英文綜合闖關練習';
+    if (q._practiceType === 'en-spell') renderEnSpellQuestion(false);
+    else if (q._practiceType === 'en-translate') renderEnTranslateQuestion(false);
+    else if (q._practiceType === 'en-picture') renderEnPictureQuestion(false);
+    else renderEnListenQuestion(false);
   } else if (state.currentMode === 'write') {
     renderZhWriteStep();
   } else if (state.currentMode === 'zh-picture') {
@@ -2301,10 +2323,6 @@ function renderCurrentQuestion() {
 function renderZhLearnStep() {
   const q = state.questions[state.qIndex];
   const chars = Array.from(q.word);
-  let activeChar = chars[0];
-  let writerInstance = null;
-  let charStrokesData = null;
-  let stepCursor = 0;
 
   els.gameBoard.innerHTML = `
     <div class="teach-shell">
@@ -2313,34 +2331,15 @@ function renderZhLearnStep() {
         ${ZH_CATEGORIES.filter((c) => c.id !== 'all').map((c) => `
           <button class="teach-topic-pill ${state.learnTopic === c.id ? 'active' : ''}" data-topic="${c.id}">${c.label}</button>
         `).join('')}
-        <button class="teach-topic-pill ${state.learnTopic === 'all' ? 'active' : ''}" data-topic="all">📚 按難度學全部</button>
+        <button class="teach-topic-pill ${state.learnTopic === 'all' ? 'active' : ''}" data-topic="all">📚 全部詞語</button>
       </div>
 
-      <div class="teach-card">
-        <div class="teach-stroke-panel">
-          <div class="stroke-char-tabs" id="stroke-char-tabs">
-            ${chars.map((c, idx) => `<button class="stroke-char-tab ${idx === 0 ? 'active' : ''}" data-char="${c}">學寫「${c}」</button>`).join('')}
-          </div>
-
-          <div class="tianzi-wrap" id="tianzi-wrap">
-            <div class="tianzi-grid-bg"></div>
-            <div id="tianzi-canvas"></div>
-          </div>
-
-          <div class="stroke-meta-line" id="stroke-meta-line">正在載入「${activeChar}」筆順次序...</div>
-
-          <div class="stroke-controls">
-            <button class="stroke-ctrl-btn" id="btn-stroke-play">▶️ 播放筆順</button>
-            <button class="stroke-ctrl-btn" id="btn-stroke-step">⏭️ 逐筆睇</button>
-            <button class="stroke-ctrl-btn" id="btn-stroke-write">✍️ 跟住寫</button>
-          </div>
-        </div>
-
+      <div class="teach-card single-col">
         <div class="teach-info-panel">
           ${renderMetaBadgesHTML(q, false)}
           <div class="teach-word-header">
             <div class="teach-head-with-pic">
-              ${renderWordPictureHTML(q.word, false, 'md')}
+              ${renderWordPictureHTML(q.word, false, 'lg')}
               <h2 class="teach-big-word">${q.word}</h2>
             </div>
             ${(() => {
@@ -2352,6 +2351,10 @@ function renderZhLearnStep() {
                 </div>
               ` : '';
             })()}
+          </div>
+
+          <div class="en-letters-strip">
+            ${chars.map((ch) => `<span class="en-letter-pill">${ch}</span>`).join('')}
           </div>
 
           <div class="teach-detail-box">
@@ -2405,127 +2408,10 @@ function renderZhLearnStep() {
     sentBtn.addEventListener('click', () => playAudioSrc(zhTeachAudio.sent));
   }
 
-  async function mountStrokeCharacter(char) {
-    activeChar = char;
-    stepCursor = 0;
-    charStrokesData = null;
-    const canvasEl = document.getElementById('tianzi-canvas');
-    const metaEl = document.getElementById('stroke-meta-line');
-    const writeBtn = document.getElementById('btn-stroke-write');
-    if (!canvasEl || !metaEl) return;
-
-    writeBtn.classList.remove('active-mode');
-    canvasEl.innerHTML = '';
-    metaEl.textContent = `載入「${char}」筆順次序中...`;
-
-    const HW = await loadHanziWriter();
-    if (!document.getElementById('tianzi-canvas')) return;
-
-    if (!HW) {
-      canvasEl.innerHTML = `<span class="tianzi-fallback-char">${char}</span>`;
-      metaEl.textContent = `「${char}」標準筆順原則：先橫後豎、先上後下、先左後右`;
-      return;
-    }
-
-    try {
-      writerInstance = HW.create('tianzi-canvas', char, {
-        width: 162,
-        height: 162,
-        padding: 10,
-        showOutline: true,
-        strokeColor: '#d95d1e',
-        radicalColor: '#2c8fa5',
-        outlineColor: '#e5ddd2',
-        drawingColor: '#1d4ed8',
-        drawingWidth: 16,
-        strokeAnimationSpeed: 1.1,
-        delayBetweenStrokes: 260,
-        onLoadCharDataSuccess: (data) => {
-          charStrokesData = data;
-          if (document.getElementById('stroke-meta-line')) {
-            document.getElementById('stroke-meta-line').textContent = `「${char}」共 ${data.strokes.length} 畫（跟住紅色筆畫順番寫）`;
-          }
-          if (writerInstance) writerInstance.animateCharacter();
-        },
-        onLoadCharDataError: () => {
-          canvasEl.innerHTML = `<span class="tianzi-fallback-char">${char}</span>`;
-          if (document.getElementById('stroke-meta-line')) {
-            document.getElementById('stroke-meta-line').textContent = `「${char}」字範（提示：從上到下、從左到右）`;
-          }
-        }
-      });
-    } catch (_) {
-      canvasEl.innerHTML = `<span class="tianzi-fallback-char">${char}</span>`;
-      metaEl.textContent = `「${char}」標準筆順字範`;
-    }
-  }
-
-  mountStrokeCharacter(activeChar);
-
   document.querySelectorAll('.teach-topic-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       state.learnTopic = pill.dataset.topic;
       startMode('learn');
-    });
-  });
-
-  document.querySelectorAll('#stroke-char-tabs .stroke-char-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      playPopSfx();
-      document.querySelectorAll('#stroke-char-tabs .stroke-char-tab').forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-      mountStrokeCharacter(tab.dataset.char);
-    });
-  });
-
-  document.getElementById('btn-stroke-play').addEventListener('click', () => {
-    playPopSfx();
-    document.getElementById('btn-stroke-write').classList.remove('active-mode');
-    if (writerInstance && charStrokesData) {
-      writerInstance.cancelQuiz();
-      writerInstance.showOutline();
-      writerInstance.animateCharacter();
-      document.getElementById('stroke-meta-line').textContent = `正在播放「${activeChar}」全部 ${charStrokesData.strokes.length} 畫筆順`;
-    }
-  });
-
-  document.getElementById('btn-stroke-step').addEventListener('click', () => {
-    playPopSfx();
-    document.getElementById('btn-stroke-write').classList.remove('active-mode');
-    if (writerInstance && charStrokesData) {
-      writerInstance.cancelQuiz();
-      const total = charStrokesData.strokes.length;
-      if (stepCursor === 0 || stepCursor >= total) {
-        writerInstance.hideCharacter();
-        stepCursor = 0;
-      }
-      writerInstance.animateStroke(stepCursor);
-      stepCursor += 1;
-      document.getElementById('stroke-meta-line').textContent = `「${activeChar}」第 ${stepCursor} / ${total} 筆`;
-    }
-  });
-
-  document.getElementById('btn-stroke-write').addEventListener('click', (e) => {
-    playPopSfx();
-    if (!writerInstance || !charStrokesData) return;
-    e.currentTarget.classList.add('active-mode');
-    document.getElementById('stroke-meta-line').textContent = `✍️ 請喺格入面按筆順寫「${activeChar}」！`;
-    writerInstance.quiz({
-      onCorrectStroke: (data) => {
-        playPopSfx();
-        const el = document.getElementById('stroke-meta-line');
-        if (el) el.textContent = `👍 寫啱第 ${data.strokeNum + 1} 筆！仲有 ${data.strokesRemaining} 筆`;
-      },
-      onMistake: () => {
-        playVoiceCue('wrong');
-        const el = document.getElementById('stroke-meta-line');
-        if (el) el.textContent = `💡 留意閃動提示方向，跟住筆順再畫一筆！`;
-      },
-      onComplete: () => {
-        playSuccessCue();
-        const el = document.getElementById('stroke-meta-line');
-        if (el) el.textContent = `🌟 好犀利！成功寫晒「${activeChar}」字！`;
-      }
     });
   });
 
@@ -2787,7 +2673,7 @@ function renderEnLearnStep() {
         ${EN_CATEGORIES.filter((c) => c.id !== 'all').map((c) => `
           <button class="teach-topic-pill ${state.enLearnTopic === c.id ? 'active' : ''}" data-en-topic="${c.id}">${c.label}</button>
         `).join('')}
-        <button class="teach-topic-pill ${state.enLearnTopic === 'all' ? 'active' : ''}" data-en-topic="all">📚 按難度學全部</button>
+        <button class="teach-topic-pill ${state.enLearnTopic === 'all' ? 'active' : ''}" data-en-topic="all">📚 All Words</button>
       </div>
 
       <div class="teach-card single-col">
@@ -3967,8 +3853,8 @@ function renderReviewSetup() {
         </button>
 
         <button class="review-scope-btn ${scope === 'all' ? 'selected' : ''}" data-scope="all">
-          <strong>🎲 全詞庫分級抽考</strong>
-          <span>從全部 ${allPool.length} 組由淺入深出 ${targetCount} 題</span>
+          <strong>🎲 全詞庫隨機抽考</strong>
+          <span>從全部 ${allPool.length} 組隨機抽出 ${targetCount} 題</span>
         </button>
       </div>
 
@@ -3984,9 +3870,7 @@ function renderReviewSetup() {
           </div>
           <div class="review-word-picker" id="review-word-picker">
             ${[...ZH_CATEGORIES.filter((c) => c.id !== 'all'), { id: 'custom', label: '✨ 家長自訂' }].map((cat) => {
-              const catItems = allPool
-                .filter((it) => (it.category || 'custom') === cat.id)
-                .sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2));
+              const catItems = allPool.filter((it) => (it.category || 'custom') === cat.id);
               if (catItems.length === 0) return '';
               return `
                 <div class="group-section-block">
@@ -3994,8 +3878,7 @@ function renderReviewSetup() {
                   <div class="review-word-picker">
                     ${catItems.map((item) => {
                       const sel = state.reviewConfig.selectedWords.includes(item.word);
-                      const lv = Number(item.level) || 2;
-                      return `<button class="picker-chip ${sel ? 'selected' : ''}" data-word="${item.word}">${item.word} <span class="chip-lv-dot lv-${lv}">Lv.${lv}</span></button>`;
+                      return `<button class="picker-chip ${sel ? 'selected' : ''}" data-word="${item.word}">${item.word}</button>`;
                     }).join('')}
                   </div>
                 </div>
@@ -4113,9 +3996,7 @@ function launchReviewWithItems(items, style = 'mixed') {
   state.examStartedAt = Date.now();
   els.hudModeName.textContent = '📝 中文溫故知新大考卷';
 
-  const ordered = state.zhLevel === 'progressive'
-    ? [...items].sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2))
-    : shuffle(items);
+  const ordered = shuffle(items);
 
   state.questions = ordered.map((item, idx) => {
     const len = Array.from(item.word).length;
@@ -4168,8 +4049,8 @@ function renderEnReviewSetup() {
         </button>
 
         <button class="review-scope-btn ${scope === 'all' ? 'selected' : ''}" data-scope="all">
-          <strong>🎲 全詞庫分級抽考</strong>
-          <span>從全部 ${allPool.length} 個由淺入深出 ${targetCount} 題</span>
+          <strong>🎲 全詞庫隨機抽考</strong>
+          <span>從全部 ${allPool.length} 個隨機抽出 ${targetCount} 題</span>
         </button>
       </div>
 
@@ -4184,9 +4065,7 @@ function renderEnReviewSetup() {
           </div>
           <div class="review-word-picker" id="en-review-word-picker">
             ${[...EN_CATEGORIES.filter((c) => c.id !== 'all'), { id: 'custom', label: '✨ Custom' }].map((cat) => {
-              const catItems = allPool
-                .filter((it) => (it.category || 'custom') === cat.id)
-                .sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2));
+              const catItems = allPool.filter((it) => (it.category || 'custom') === cat.id);
               if (catItems.length === 0) return '';
               return `
                 <div class="group-section-block">
@@ -4194,8 +4073,7 @@ function renderEnReviewSetup() {
                   <div class="review-word-picker">
                     ${catItems.map((item) => {
                       const sel = state.enReviewConfig.selectedWords.includes(item.word);
-                      const lv = Number(item.level) || 2;
-                      return `<button class="picker-chip ${sel ? 'selected' : ''}" data-word="${item.word}">${item.word}${item.zh ? ` (${item.zh})` : ''} <span class="chip-lv-dot lv-${lv}">Lv.${lv}</span></button>`;
+                      return `<button class="picker-chip ${sel ? 'selected' : ''}" data-word="${item.word}">${item.word}${item.zh ? ` (${item.zh})` : ''}</button>`;
                     }).join('')}
                   </div>
                 </div>
@@ -4308,9 +4186,7 @@ function launchEnReviewWithItems(items, style = 'mixed') {
   state.examStartedAt = Date.now();
   els.hudModeName.textContent = '📝 英文溫故知新大考卷';
 
-  const ordered = state.enLevel === 'progressive'
-    ? [...items].sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2))
-    : shuffle(items);
+  const ordered = shuffle(items);
 
   state.questions = ordered.map((item, idx) => {
     let qType = 'en-listen';
@@ -4399,8 +4275,8 @@ function finishRound() {
     els.completeSummary.textContent = `${roundSec > 0 ? `今堂用時 ${rTime}｜` : ''}下一步可以「做練習題」鞏固記憶，或者直接「小測驗」考下自己！`;
 
     els.btnGotoPractice.onclick = () => {
-      if (isZhLearn) startMode('builder', state.sessionLearnedZh);
-      else startMode('en-spell', state.sessionLearnedEn);
+      if (isZhLearn) startMode('zh-practice', state.sessionLearnedZh);
+      else startMode('en-practice', state.sessionLearnedEn);
     };
     els.btnGotoQuiz.onclick = () => {
       if (isZhLearn) launchReviewWithItems(state.sessionLearnedZh, 'mixed');
@@ -4573,9 +4449,7 @@ function renderStickerModal() {
   libraryBox.innerHTML = '';
   const zhGroups = [...ZH_CATEGORIES.filter((c) => c.id !== 'all'), { id: 'custom', label: '✨ 家長自訂' }];
   zhGroups.forEach((cat) => {
-    const items = pool
-      .filter((it) => (it.category || 'custom') === cat.id)
-      .sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2));
+    const items = pool.filter((it) => (it.category || 'custom') === cat.id);
     if (items.length === 0) return;
     const block = document.createElement('div');
     block.className = 'group-section-block';
@@ -4583,14 +4457,13 @@ function renderStickerModal() {
     const grid = document.createElement('div');
     grid.className = 'word-collection';
     items.forEach((item) => {
-      const lv = Number(item.level) || 2;
       const spec = getWordPictureSpec(item.word, false);
       const iconHtml = spec && spec.emoji ? `${spec.emoji} ` : '🖼️ ';
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'word-chip-btn';
       chip.title = `${item.meaning}（撳下聽讀音）`;
-      chip.innerHTML = `<span>${iconHtml}${item.word}</span><span class="chip-lv-dot lv-${lv}">Lv.${lv}</span>`;
+      chip.innerHTML = `<span>${iconHtml}${item.word}</span>`;
       chip.addEventListener('click', () => {
         const za = getZhTeachAudio(item.word);
         playAudioSrc(za ? za.hk : getZhQuizAudio(item.word));
@@ -4604,9 +4477,7 @@ function renderStickerModal() {
   enLibraryBox.innerHTML = '';
   const enGroups = [...EN_CATEGORIES.filter((c) => c.id !== 'all'), { id: 'custom', label: '✨ Custom' }];
   enGroups.forEach((cat) => {
-    const items = enPool
-      .filter((it) => (it.category || 'custom') === cat.id)
-      .sort((a, b) => (Number(a.level) || 2) - (Number(b.level) || 2));
+    const items = enPool.filter((it) => (it.category || 'custom') === cat.id);
     if (items.length === 0) return;
     const block = document.createElement('div');
     block.className = 'group-section-block';
@@ -4614,14 +4485,13 @@ function renderStickerModal() {
     const grid = document.createElement('div');
     grid.className = 'word-collection';
     items.forEach((item) => {
-      const lv = Number(item.level) || 2;
       const spec = getWordPictureSpec(item.word, true);
       const iconHtml = spec && spec.emoji ? `${spec.emoji} ` : '🖼️ ';
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'word-chip-btn';
       chip.title = '撳下聽英文發音';
-      chip.innerHTML = `<span>${iconHtml}${item.word}${item.zh ? ` <small style="font-size:13px;color:#6c5e52;">(${item.zh})</small>` : ''}</span><span class="chip-lv-dot lv-${lv}">Lv.${lv}</span>`;
+      chip.innerHTML = `<span>${iconHtml}${item.word}${item.zh ? ` <small style="font-size:13px;color:#6c5e52;">(${item.zh})</small>` : ''}</span>`;
       chip.addEventListener('click', () => {
         const ea = getEnTeachAudio(item.word);
         playAudioSrc(ea ? ea.word : getEnQuizAudio(item.word));
@@ -5754,7 +5624,8 @@ function init() {
     setActiveZone('en');
   });
 
-  document.getElementById('btn-open-en-import').addEventListener('click', () => openModal('modal-parent'));
+  const enImportBtn = document.getElementById('btn-open-en-import');
+  if (enImportBtn) enImportBtn.addEventListener('click', () => openModal('modal-parent'));
 
   document.querySelectorAll('.mode-card').forEach((card) => {
     card.addEventListener('click', () => startMode(card.dataset.mode));

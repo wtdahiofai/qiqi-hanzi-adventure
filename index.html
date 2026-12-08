@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208j" />
+  <link rel="stylesheet" href="styles.css?v=20261208m" />
 </head>
 <body>
   <div class="sky-decorations" aria-hidden="true">
@@ -64,7 +64,6 @@
         <div class="hero-speech">
           <div class="speech-bubble" id="home-greeting">
             <p id="home-greeting-line">喵～我係<strong>隊長</strong> 🐱 歡迎來到<strong>中英文識字大冒險</strong>！</p>
-            <p>揀好想去「中文識字區」定「英文生字區」，一齊按主題同難度學新字同挑戰小測驗啦！</p>
             <div class="hero-inline-actions">
               <button id="btn-replay-greeting" class="mini-speak-btn" aria-label="播放歡迎語音">🔊 聽歡迎語音</button>
               <span class="diff-pill-note" id="home-library-note">🎙️ 廣東話真人配音｜中文 68 組詞語・英文 65 個生字</span>
@@ -87,88 +86,32 @@
 
       <!-- CHINESE ZONE -->
       <section id="zone-zh" class="zone-zh-wrap" aria-label="中文識字關卡">
-        <div class="learning-path-bar">
-          <span>🎯 建議學習路線：</span>
-          <strong>1️⃣ 識字學堂／學寫字</strong>
-          <span>➡️</span>
-          <strong>2️⃣ 拼詞 / 辨詞 / 部首 (由淺入深)</strong>
-          <span>➡️</span>
-          <strong>3️⃣ 溫故知新小測驗</strong>
+        <div class="curriculum-filter-card compact-filter-bar" id="zh-filter-bar">
+          <div class="filter-select-group" id="zh-category-pills"></div>
         </div>
 
-        <div class="curriculum-filter-card" id="zh-filter-bar">
-          <div class="filter-group-row" id="zh-category-pills" aria-label="選擇中文詞語種類"></div>
-          <div class="filter-group-row" id="zh-level-pills" aria-label="選擇中文難度分級"></div>
-        </div>
-
-        <div class="step1-featured-grid cols-3">
+        <div class="mode-grid mode-grid-3">
           <button class="mode-card mode-teach-featured" data-mode="learn">
-            <div class="teach-featured-left">
-              <div class="mode-badge">Step 1A · 識字學堂 📖</div>
-              <h2>中文生字學堂</h2>
-              <p>學齊 <strong>68 個主題詞語</strong>：圖卡＋粵語／國語雙語配音、解釋同例句！</p>
-            </div>
-            <div class="teach-featured-right">
-              <div class="teach-preview-box">🐛 昆蟲</div>
-              <span class="play-chip">開始識字！▶</span>
-            </div>
+            <div class="mode-badge">Step 1 · 識字學堂 📖</div>
+            <div class="mode-art">🐛 昆蟲 · 🌿 生態 · 🏡 家庭</div>
+            <h2>中文生字學堂</h2>
+            <p>逐組詞語睇圖卡、聽粵／國雙語讀音同例句（每課 12 詞）</p>
+            <span class="play-chip">開始識字！▶</span>
           </button>
 
-          <button class="mode-card mode-teach-featured mode-write-featured" data-mode="write">
-            <div class="teach-featured-left">
-              <div class="mode-badge">Step 1B · 學寫字專區 ✍️</div>
-              <h2>筆順學寫字</h2>
-              <p>專練 <strong>吹 吃 唱 姐 妹 好 你 們</strong>，田字格動畫同跟住寫！</p>
-            </div>
-            <div class="teach-featured-right">
-              <div class="teach-preview-box write-preview-box">吹・好</div>
-              <span class="play-chip">跟住寫字！▶</span>
-            </div>
-          </button>
-
-          <button class="mode-card mode-teach-featured mode-zh-picture" data-mode="zh-picture">
-            <div class="teach-featured-left">
-              <div class="mode-badge">Step 1C · 圖卡認詞 🖼️</div>
-              <h2>看圖聽音識詞</h2>
-              <p>睇可愛圖畫同聽廣東話提示，搵出正確中文詞語，記字更快更開心！</p>
-            </div>
-            <div class="teach-featured-right">
-              <div class="teach-preview-box zh-pic-preview-box">🚒 消防員</div>
-              <span class="play-chip">睇圖認字！▶</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="mode-grid mode-grid-4">
-          <button class="mode-card mode-builder" data-mode="builder">
-            <div class="mode-badge">Step 2 · 練習一（單字組詞）</div>
-            <div class="mode-art">保 ➕ 護 ➡️ 保護</div>
-            <h2>詞語拼拼樂</h2>
-            <p>聽讀音同解釋，從單字卡順次序拼出 2–3 字完整詞語，難度循序漸進！</p>
-            <span class="play-chip">拼詞挑戰！▶</span>
-          </button>
-
-          <button class="mode-card mode-vocab" data-mode="vocab">
-            <div class="mode-badge">Step 2 · 練習二（詞義辨識）</div>
-            <div class="mode-art">🔎 昆蟲 / 植物 / 生態</div>
-            <h2>看意辨詞大挑戰</h2>
-            <p>睇解釋同例句填空，喺 4 個詞語中揀出正確答案，考驗理解能力！</p>
-            <span class="play-chip">出發玩！▶</span>
-          </button>
-
-          <button class="mode-card mode-radical" data-mode="radical">
-            <div class="mode-badge">Step 2 · 練習三（部首家族）</div>
-            <div class="mode-art">🚂 口➕ 吹・吃・唱</div>
-            <h2>部首小火車</h2>
-            <p>認識「口、女、亻、氵、宀、訁、木、心、虫」部首家族，邊玩邊記住字形！</p>
-            <span class="play-chip">出發玩！▶</span>
+          <button class="mode-card mode-builder" data-mode="zh-practice">
+            <div class="mode-badge">Step 2 · 綜合闖關 🎮</div>
+            <div class="mode-art">🖼️ 看圖 · 🧩 拼詞 · 🔎 辨詞 · 🚂 部首</div>
+            <h2>中文綜合闖關練習</h2>
+            <p>一局 12 題輪住玩齊 4 款練習，趣味認字唔單調！</p>
+            <span class="play-chip">開始闖關！▶</span>
           </button>
 
           <button class="mode-card mode-review" data-mode="review">
             <div class="mode-badge">Step 3 · 考核模式 ⭐</div>
-            <div class="mode-art">📝 複習 ＋ 成績單</div>
-            <h2>中文溫故知新小測驗</h2>
-            <p>專考學過嘅詞語或按種類自選抽考，無提示考試，即時出成績單同重溫錯題！</p>
+            <div class="mode-art">📝 32 題計時考卷 · 📊 成績單</div>
+            <h2>中文溫故知新大考卷</h2>
+            <p>自選題數與範圍無提示測驗，即時出成績單同錯題重溫！</p>
             <span class="play-chip">開始考核！▶</span>
           </button>
         </div>
@@ -176,72 +119,36 @@
 
       <!-- ENGLISH ZONE -->
       <section id="zone-en" class="zone-en-wrap hidden" aria-label="英文生字關卡">
-        <div class="en-toolbar">
-          <span class="en-toolbar-info" id="en-toolbar-info">🔤 目前收錄 65 個英文生字（支援隨時加入你嘅自訂英文生字表）</span>
-          <button id="btn-open-en-import" class="en-import-btn">➕ 匯入 / 管理英文生字表</button>
+        <div class="curriculum-filter-card compact-filter-bar is-en" id="en-filter-bar">
+          <div class="filter-select-group" id="en-category-pills"></div>
+          <div class="filter-en-actions">
+            <span class="en-toolbar-info compact-en-count" id="en-toolbar-info">🔤 65 字</span>
+            <button id="btn-open-en-import" class="en-import-btn compact-import-btn" type="button">➕ 自訂英文表</button>
+          </div>
         </div>
 
-        <div class="curriculum-filter-card is-en" id="en-filter-bar">
-          <div class="filter-group-row" id="en-category-pills" aria-label="Select English topic category"></div>
-          <div class="filter-group-row" id="en-level-pills" aria-label="Select English difficulty level"></div>
-        </div>
-
-        <div class="step1-featured-grid">
-          <button class="mode-card mode-teach-featured mode-teach-en" data-mode="en-learn">
-            <div class="teach-featured-left">
-              <div class="mode-badge">Step 1 · English Teaching 📖</div>
-              <h2>英文生字學堂（圖卡＋雙語發音）</h2>
-              <p>逐個生字睇<strong>專屬圖卡</strong>、聽<strong>英文＋粵語讀音</strong>、拼讀拆解同例句！</p>
-            </div>
-            <div class="teach-featured-right">
-              <div class="teach-preview-box en-preview-box">🐦 bird</div>
-              <span class="play-chip">Learn Words! ▶</span>
-            </div>
+        <div class="mode-grid mode-grid-3">
+          <button class="mode-card mode-teach-en" data-mode="en-learn">
+            <div class="mode-badge">Step 1 · English Teaching 📖</div>
+            <div class="mode-art">🐦 bird · 🐼 panda · 🍣 sushi</div>
+            <h2>英文生字學堂</h2>
+            <p>專屬圖卡＋英粵雙語讀音、音節拼讀同生活例句（每課 12 詞）</p>
+            <span class="play-chip">Learn Words! ▶</span>
           </button>
 
-          <button class="mode-card mode-teach-featured mode-en-picture" data-mode="en-picture">
-            <div class="teach-featured-left">
-              <div class="mode-badge">Step 2A · Picture Match 🖼️</div>
-              <h2>聽音看圖配對（聽英文搵圖卡）</h2>
-              <p>聽住生字讀音，從 4 張可愛圖卡中揀出啱嗰張，邊玩邊記住 65 個生字！</p>
-            </div>
-            <div class="teach-featured-right">
-              <div class="teach-preview-box en-pic-preview-box">🎧 ➔ 🐼</div>
-              <span class="play-chip">Play Pictures! ▶</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="mode-grid mode-grid-4">
-          <button class="mode-card mode-en-listen" data-mode="en-listen">
-            <div class="mode-badge">English 1 · Context</div>
-            <div class="mode-art">🔎 fish ／ dolphin</div>
-            <h2>詞義與例句認字</h2>
-            <p>睇中文解釋同英文例句填空，從 4 個同主題英文生字中揀出正確單字！</p>
-            <span class="play-chip">Let's Go! ▶</span>
-          </button>
-
-          <button class="mode-card mode-en-spell" data-mode="en-spell">
-            <div class="mode-badge">English 2 · Spelling</div>
-            <div class="mode-art">🔤 b + i + r + d</div>
-            <h2>字母串字拼拼樂</h2>
-            <p>睇中文意思同英文例句，順次序揀字母卡串出正確英文串法！</p>
-            <span class="play-chip">Let's Spell! ▶</span>
-          </button>
-
-          <button class="mode-card mode-en-translate" data-mode="en-translate">
-            <div class="mode-badge">English 3 · Matching</div>
-            <div class="mode-art">🐼 熊貓 ➔ panda</div>
-            <h2>圖文互譯配對</h2>
-            <p>睇可愛圖卡同中文意思配對正確英文生字，加深圖文＋中英連結！</p>
-            <span class="play-chip">Let's Match! ▶</span>
+          <button class="mode-card mode-en-listen" data-mode="en-practice">
+            <div class="mode-badge">Step 2 · Mixed Practice 🎮</div>
+            <div class="mode-art">🖼️ 圖卡 · 🔎 認義 · 🔤 串字 · 🔄 互譯</div>
+            <h2>英文綜合闖關練習</h2>
+            <p>一局 12 題混搭聽音搵圖、例句認字、串字拼樂同圖文互譯！</p>
+            <span class="play-chip">Play Practice! ▶</span>
           </button>
 
           <button class="mode-card mode-en-review" data-mode="en-review">
-            <div class="mode-badge">English Quiz · 考核 ⭐</div>
-            <div class="mode-art">📝 English Test ＋ Report</div>
-            <h2>英文溫故知新小測驗</h2>
-            <p>專考已學或自選嘅英文生字，混合聽音、串字、中英配對無提示考試，即時出成績單！</p>
+            <div class="mode-badge">Step 3 · English Quiz ⭐</div>
+            <div class="mode-art">📝 32 題計時考卷 · 📊 成績單</div>
+            <h2>英文溫故知新大考卷</h2>
+            <p>混合聽音、串字、中英配對無提示計時模擬考，即時出成績單！</p>
             <span class="play-chip">Start Quiz! ▶</span>
           </button>
         </div>
@@ -484,6 +391,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261208j"></script>
+  <script src="app.js?v=20261208m"></script>
 </body>
 </html>
