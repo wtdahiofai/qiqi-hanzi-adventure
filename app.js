@@ -48,7 +48,11 @@ const CATS = [
     prompts: ['隊長坐定定陪你一齊睇題目啦！', '慢慢諗唔使急，隊長撐你！'],
     cheers: ['好叻呀！大家姐隊長頒個讚俾你！', '喵嗚～答啱晒，真係好醒目！'],
     comforts: ['唔緊要呀，隊長陪你再睇清楚啲！', '差少少咋，深呼吸再試多一次！'],
-    petReactions: ['呼嚕呼嚕～大家姐最鍾意被摸頭仔！💖', '喵嗚～摸下軟綿綿肥肚腩好舒服呀！', '多謝小主人摸摸，隊長今日心情滿分！✨']
+    petReactions: [
+      '呼嚕呼嚕～反轉肥肚腩等你摸好舒服呀！💖',
+      '咪嗚～幫大家姐搔下軟綿綿肚腩仔啦～💕',
+      '啊～摸肚腩摸到唔想起身喇！✨'
+    ]
   },
   {
     id: 'cousin_sis',
@@ -67,7 +71,11 @@ const CATS = [
     prompts: ['表妹喺度靜靜地陪你溫習呀～', '睇下題目提示，你一定搵到答案！'],
     cheers: ['好叻叻呀！表妹好開心呀！', '答啱晒！又賺到蜂蜜 🍯 買貓零食喇！'],
     comforts: ['慢慢嚟唔使急，表妹同你一齊諗！', '唔緊要，睇下解釋再揀過啦～'],
-    petReactions: ['咪嗚～表妹條虎斑尾開心到搖搖下呀！💕', '好溫柔呀～表妹最鍾意挨住你發呆～', '呼嚕嚕…被搔下耳背好放鬆呀！🌸']
+    petReactions: [
+      '咪嗚～表妹翻轉肚腩任你摸摸～好溫柔呀！💕',
+      '呼嚕嚕…搔下肚腩好放鬆想瞓著添～🌸',
+      '摸肚腩最開心喇，尾仔都搖埋！💖'
+    ]
   },
   {
     id: 'cousin_bro',
@@ -86,7 +94,11 @@ const CATS = [
     prompts: ['表弟準備好啦，我哋一齊挑戰呢題！', '衝呀！一齊搵出正確答案！'],
     cheers: ['哇！你勁過表弟好多呀！', 'YEAH！好犀利，快啲攞蜂蜜買肉泥！'],
     comforts: ['哎呀差啲中！表弟陪你再試一次！', '唔好放棄呀，再試下另一個選項！'],
-    petReactions: ['喵喵！表弟雖然細隻啲但跳得最高！🎾', '嘻嘻～表弟好瘦好輕身，最鍾意追玩具玩！', 'YEAH！表弟精力滿滿，一齊玩逗貓棒啦！⚡']
+    petReactions: [
+      '喵嘻嘻！表弟反轉肚腩投降任摸啦！🐾',
+      '好痕呀好痕呀～再搔下表弟個肚仔！⚡',
+      '呼嚕嚕～摸肚腩滿分，開心到腳仔郁郁下！💖'
+    ]
   }
 ];
 
@@ -840,6 +852,7 @@ function getZhTeachAudio(word) {
   return {
     hk: `audio/teach/zh_hk_${pad}.mp3?v=3`,
     tw: `audio/teach/zh_tw_${pad}.mp3?v=3`,
+    mean: `audio/teach/zh_mean_${pad}.mp3?v=1`,
     sent: `audio/teach/zh_sent_${pad}.mp3?v=3`
   };
 }
@@ -895,6 +908,24 @@ function getEnSpellAudio(word) {
   return ta ? ta.word : 'audio/quiz/custom_en_spell.mp3?v=3';
 }
 
+let spellPlaybackTimers = [];
+
+function stopSpellPlayback() {
+  if (spellPlaybackTimers.length) {
+    spellPlaybackTimers.forEach((id) => clearTimeout(id));
+    spellPlaybackTimers = [];
+  }
+  document.querySelectorAll('.en-letter-pill.is-active-letter').forEach((el) => {
+    el.classList.remove('is-active-letter');
+  });
+}
+
+function getEnLetterAudio(ch) {
+  const lower = String(ch || '').toLowerCase();
+  if (!/^[a-z]$/.test(lower)) return null;
+  return `audio/teach/letter_${lower}.mp3?v=1`;
+}
+
 function prefetchRoundAudio(startIndex = 0, windowSize = 6) {
   (state.questions || []).slice(startIndex, startIndex + windowSize).forEach((q) => {
     if (!q) return;
@@ -929,6 +960,7 @@ function prefetchRoundAudio(startIndex = 0, windowSize = 6) {
       const za = getZhTeachAudio(q.word);
       if (za) {
         prefetchAudioSrc(za.hk);
+        prefetchAudioSrc(za.mean);
         prefetchAudioSrc(za.sent);
       }
     }
@@ -1569,14 +1601,58 @@ function renderSleepEyelidsSVG(cat) {
   `;
 }
 
+function renderBellyEyesSVG(cat) {
+  const blush = `
+    <ellipse cx="36" cy="64" rx="7" ry="4" fill="#ff9fb8" opacity="0.52"/>
+    <ellipse cx="104" cy="64" rx="7" ry="4" fill="#ff9fb8" opacity="0.52"/>
+  `;
+  if (cat.id === 'cousin_sis') {
+    return `
+      <g class="cat25-belly-eyes">
+        <ellipse cx="52" cy="58.8" rx="10.4" ry="9.4" fill="#6a4326"/>
+        <ellipse cx="88" cy="58.8" rx="10.4" ry="9.4" fill="#6a4326"/>
+        <path d="M44 61 Q52 53 60 61" fill="none" stroke="#ffd89c" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M80 61 Q88 53 96 61" fill="none" stroke="#ffd89c" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M44 60 Q52 52 60 60" fill="none" stroke="#361f0e" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M80 60 Q88 52 96 60" fill="none" stroke="#361f0e" stroke-width="2.5" stroke-linecap="round"/>
+        ${blush}
+      </g>
+    `;
+  }
+  if (cat.id === 'cousin_bro') {
+    return `
+      <g class="cat25-belly-eyes">
+        <ellipse cx="53.6" cy="55.4" rx="10.2" ry="9.6" fill="#ffffff"/>
+        <ellipse cx="88.5" cy="55.4" rx="10.2" ry="9.6" fill="#ffffff"/>
+        <path d="M43.5 52 Q47.5 45.5 53.5 46.5" fill="none" stroke="#3a3634" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M45 57.5 Q53.6 49.5 62 57.5" fill="none" stroke="#4a2e1b" stroke-width="2.7" stroke-linecap="round"/>
+        <path d="M80 57.5 Q88.5 49.5 97 57.5" fill="none" stroke="#4a2e1b" stroke-width="2.7" stroke-linecap="round"/>
+        ${blush}
+      </g>
+    `;
+  }
+  return `
+    <g class="cat25-belly-eyes">
+      <ellipse cx="51.2" cy="53.2" rx="10.8" ry="9.2" fill="#ffffff"/>
+      <ellipse cx="88.8" cy="53.2" rx="10.8" ry="9.2" fill="#ffffff"/>
+      <path d="M43 55 Q51.2 47.5 59.4 55" fill="none" stroke="#4a2e1b" stroke-width="2.7" stroke-linecap="round"/>
+      <path d="M80.6 55 Q88.8 47.5 97 55" fill="none" stroke="#4a2e1b" stroke-width="2.7" stroke-linecap="round"/>
+      ${blush}
+    </g>
+  `;
+}
+
 function renderCatTorsoSVG(cat, outfit, uid = 'base', mood = 'happy') {
   const stroke = '#4d311d';
   const sx = cat.torsoScaleX || 1;
   const isNap = mood === 'nap';
+  const isBelly = mood === 'belly';
   const pawRx = cat.id === 'cousin_bro' ? 8.5 : 10.2;
-  const bodyPath = isNap
-    ? 'M37 101 Q70 95 103 101 C116 112 117 128 106 136 C96 141 83 141 70 141 C57 141 44 141 34 136 C23 128 24 112 37 101 Z'
-    : 'M43 81 Q70 89 97 81 C107 95 111 113 104 128 C98 136 85 138 70 138 C55 138 42 136 36 128 C29 113 33 95 43 81 Z';
+  const bodyPath = isBelly
+    ? 'M33 102 Q70 94 107 102 C120 112 120 131 106 138 C91 144 49 144 34 138 C20 131 20 112 33 102 Z'
+    : isNap
+      ? 'M37 101 Q70 95 103 101 C116 112 117 128 106 136 C96 141 83 141 70 141 C57 141 44 141 34 136 C23 128 24 112 37 101 Z'
+      : 'M43 81 Q70 89 97 81 C107 95 111 113 104 128 C98 136 85 138 70 138 C55 138 42 136 36 128 C29 113 33 95 43 81 Z';
   const torsoClipId = `torsoClip_${uid}`;
 
   const awakeTail = cat.tailType === 'tabby'
@@ -1602,42 +1678,65 @@ function renderCatTorsoSVG(cat, outfit, uid = 'base', mood = 'happy') {
          <path d="M101 132 Q122 132 121 118 Q119 109 108 116" fill="none" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round"/>`;
 
   const tabbyBody = cat.spot === 'tabby'
-    ? `<path d="M40 ${isNap ? 110 : 94} L50 ${isNap ? 113 : 97} M38 ${isNap ? 121 : 106} L48 ${isNap ? 123 : 108} M100 ${isNap ? 110 : 94} L90 ${isNap ? 113 : 97} M102 ${isNap ? 121 : 106} L92 ${isNap ? 123 : 108}" stroke="#472b15" stroke-width="2.6" stroke-linecap="round"/>`
+    ? `<path d="M40 ${isNap || isBelly ? 110 : 94} L50 ${isNap || isBelly ? 113 : 97} M38 ${isNap || isBelly ? 121 : 106} L48 ${isNap || isBelly ? 123 : 108} M100 ${isNap || isBelly ? 110 : 94} L90 ${isNap || isBelly ? 113 : 97} M102 ${isNap || isBelly ? 121 : 106} L92 ${isNap || isBelly ? 123 : 108}" stroke="#472b15" stroke-width="2.6" stroke-linecap="round"/>`
     : '';
   const broBody = cat.spot === 'bro_patch'
-    ? `<ellipse cx="90" cy="${isNap ? 113 : 96}" rx="9" ry="7" fill="#35343a"/>`
+    ? `<ellipse cx="90" cy="${isNap || isBelly ? 113 : 96}" rx="9" ry="7" fill="#35343a"/>`
     : '';
 
   const bareTorsoMarkup = `
     <path d="${bodyPath}" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
-    <ellipse cx="70" cy="${isNap ? 123 : 112}" rx="18" ry="${isNap ? 11 : 15}" fill="${cat.bellyFill}"/>
+    <ellipse cx="70" cy="${isBelly ? 121 : (isNap ? 123 : 112)}" rx="${isBelly ? 22 : 18}" ry="${isBelly ? 13 : (isNap ? 11 : 15)}" fill="${cat.bellyFill}"/>
     ${tabbyBody}
     ${broBody}
   `;
 
-  const sleepWings = outfit && outfit.backSvg && isNap
+  const sleepWings = outfit && outfit.backSvg && (isNap || isBelly)
     ? `<g transform="translate(0, 12)">${outfit.backSvg}</g>`
     : (outfit && outfit.backSvg ? outfit.backSvg : '');
 
-  const pawsMarkup = isNap
-    ? `
-      <g class="cat25-sleep-paws">
-        <ellipse cx="52" cy="138.5" rx="${pawRx}" ry="5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
-        ${cat.spot === 'bro_patch' ? '<circle cx="50" cy="137.5" r="2.8" fill="#35343a"/>' : ''}
-        <ellipse cx="88" cy="138.5" rx="${pawRx}" ry="5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+  const bellyPawsMarkup = `
+    <g class="cat25-belly-paws">
+      <g transform="rotate(-24 44 108)">
+        <ellipse cx="44" cy="108" rx="9" ry="6" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="44" cy="107" r="2.5" fill="#ff9eb8"/>
       </g>
-    `
-    : `
-      <!-- Back Paws -->
-      <g class="cat25-leg-bl">
-        <ellipse cx="44" cy="134" rx="${pawRx}" ry="6.5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+      <g transform="rotate(24 96 108)">
+        <ellipse cx="96" cy="108" rx="9" ry="6" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="96" cy="107" r="2.5" fill="#ff9eb8"/>
       </g>
-      <g class="cat25-leg-br">
-        <ellipse cx="96" cy="134" rx="${pawRx}" ry="6.5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+      <g transform="rotate(18 40 132)">
+        <ellipse cx="40" cy="132" rx="9.5" ry="6.2" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="40" cy="131" r="2.6" fill="#ff9eb8"/>
       </g>
-    `;
+      <g transform="rotate(-18 100 132)">
+        <ellipse cx="100" cy="132" rx="9.5" ry="6.2" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="100" cy="131" r="2.6" fill="#ff9eb8"/>
+      </g>
+    </g>
+  `;
 
-  const frontPawsMarkup = isNap
+  const pawsMarkup = isBelly
+    ? bellyPawsMarkup
+    : isNap
+      ? `
+        <g class="cat25-sleep-paws">
+          <ellipse cx="52" cy="138.5" rx="${pawRx}" ry="5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+          ${cat.spot === 'bro_patch' ? '<circle cx="50" cy="137.5" r="2.8" fill="#35343a"/>' : ''}
+          <ellipse cx="88" cy="138.5" rx="${pawRx}" ry="5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+        </g>
+      `
+      : `
+        <!-- Back Paws -->
+        <g class="cat25-leg-bl">
+          <ellipse cx="44" cy="134" rx="${pawRx}" ry="6.5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+        </g>
+        <g class="cat25-leg-br">
+          <ellipse cx="96" cy="134" rx="${pawRx}" ry="6.5" fill="${cat.bodyFill}" stroke="${stroke}" stroke-width="2.6"/>
+        </g>
+      `;
+
+  const frontPawsMarkup = isNap || isBelly
     ? ''
     : `
       <!-- Front Stepping Paws -->
@@ -1650,7 +1749,7 @@ function renderCatTorsoSVG(cat, outfit, uid = 'base', mood = 'happy') {
       </g>
     `;
 
-  const outfitTransform = isNap ? 'translate(7, 87) scale(1, 0.72)' : 'translate(7, 68)';
+  const outfitTransform = (isNap || isBelly) ? 'translate(7, 87) scale(1, 0.72)' : 'translate(7, 68)';
 
   return `
     <defs>
@@ -1659,8 +1758,8 @@ function renderCatTorsoSVG(cat, outfit, uid = 'base', mood = 'happy') {
       </clipPath>
     </defs>
     <g transform="translate(70, 0) scale(${sx}, 1) translate(-70, 0)">
-      <g class="cat25-tail">${isNap ? sleepTail : awakeTail}</g>
-      ${isNap ? '' : pawsMarkup}
+      <g class="cat25-tail">${(isNap || isBelly) ? sleepTail : awakeTail}</g>
+      ${(isNap || isBelly) ? '' : pawsMarkup}
       <!-- Optional Back Outfit Details (e.g. Bee Wings) -->
       ${sleepWings}
       <!-- Snug Fitted Outfit Clipped to Torso Contour -->
@@ -1668,10 +1767,11 @@ function renderCatTorsoSVG(cat, outfit, uid = 'base', mood = 'happy') {
         <g clip-path="url(#${torsoClipId})">
           <path d="${bodyPath}" fill="${cat.bodyFill}"/>
           <g transform="${outfitTransform}">${outfit.bodySvg}</g>
+          ${isBelly ? `<ellipse cx="70" cy="123" rx="16" ry="9.5" fill="${cat.bellyFill}" stroke="#e2b494" stroke-width="1.3" opacity="0.95"/>` : ''}
         </g>
         <path d="${bodyPath}" fill="none" stroke="${stroke}" stroke-width="2.9" stroke-linejoin="round"/>
       ` : bareTorsoMarkup}
-      ${isNap ? pawsMarkup : frontPawsMarkup}
+      ${(isNap || isBelly) ? pawsMarkup : frontPawsMarkup}
     </g>
   `;
 }
@@ -1690,7 +1790,12 @@ function render25DHeadSVG(cat, outfit, eyeAcc, earAcc, uid, mood = 'happy') {
   const hb = cat.headBox || { x: 24, y: 10, w: 92, h: 86 };
   const clipId = `chinClip_${uid}`;
   const isNap = mood === 'nap';
-  const sleepHeadPose = isNap ? 'translate(0, 17) rotate(-7, 70, 74)' : '';
+  const isBelly = mood === 'belly';
+  const headPoseTransform = isBelly
+    ? 'translate(0, 12) rotate(9, 70, 74)'
+    : isNap
+      ? 'translate(0, 17) rotate(-7, 70, 74)'
+      : '';
   return `
     <defs>
       <clipPath id="${clipId}">
@@ -1698,9 +1803,9 @@ function render25DHeadSVG(cat, outfit, eyeAcc, earAcc, uid, mood = 'happy') {
       </clipPath>
     </defs>
     <g class="cat25-head-group">
-      <g transform="${sleepHeadPose}">
+      <g transform="${headPoseTransform}">
         <image href="${cat.headImg}" x="${hb.x}" y="${hb.y}" width="${hb.w}" height="${hb.h}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${clipId})"/>
-        ${isNap ? renderSleepEyelidsSVG(cat) : ''}
+        ${isNap ? renderSleepEyelidsSVG(cat) : (isBelly ? renderBellyEyesSVG(cat) : '')}
         <!-- Eyewear & Ear Bow -->
         ${eyeAcc ? `<g transform="translate(25, 42)">${eyeAcc.svg.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>` : ''}
         ${earAcc ? `<g transform="translate(86, 17)">${earAcc.svg.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>` : ''}
@@ -1721,6 +1826,7 @@ function renderFullCatFigure(catId = state.activeCat, mood = 'happy', extra = {}
   const uid = `${cat.id}_${catSvgCounter}`;
   const isNap = mood === 'nap';
   const isBliss = mood === 'bliss';
+  const isBelly = mood === 'belly';
   const rigJump = extra.noFloat ? '' : (mood === 'cheer' ? 'happy-jump' : '');
 
   return `
@@ -1733,7 +1839,7 @@ function renderFullCatFigure(catId = state.activeCat, mood = 'happy', extra = {}
         </svg>
       </div>
       ${isNap ? '<span class="cat25-zzz" aria-hidden="true">💤</span>' : ''}
-      ${isBliss ? '<span class="cat25-zzz" aria-hidden="true">💖</span>' : ''}
+      ${isBliss || isBelly ? '<span class="cat25-zzz" aria-hidden="true">💖</span>' : ''}
     </div>
   `;
 }
@@ -1848,6 +1954,7 @@ const els = {
 };
 
 function showScreen(name) {
+  stopSpellPlayback();
   els.screenHome.classList.remove('active');
   if (els.screenPlayroom) els.screenPlayroom.classList.remove('active');
   els.screenGame.classList.remove('active');
@@ -2141,6 +2248,7 @@ function buildEnPracticeQuestions(customItems = null) {
 }
 
 function startMode(mode, customItems = null) {
+  stopSpellPlayback();
   playedWelcomeOnce = true;
   unlockAudioForSafari();
   playPopSfx();
@@ -2248,6 +2356,7 @@ function startMode(mode, customItems = null) {
 }
 
 function renderCurrentQuestion() {
+  stopSpellPlayback();
   state.answeredCorrectly = false;
   prefetchRoundAudio(state.qIndex, 4);
   renderProgressDots();
@@ -2359,7 +2468,10 @@ function renderZhLearnStep() {
 
           <div class="teach-detail-box">
             <span class="teach-detail-label">💡 詞語解釋</span>
-            <p class="teach-detail-text">${q.meaning}</p>
+            <div class="teach-sentence-row">
+              <p class="teach-detail-text">${q.meaning}</p>
+              ${getZhTeachAudio(q.word) ? '<button class="mini-speak-btn" id="btn-teach-meaning" type="button">🔊 聽解釋</button>' : ''}
+            </div>
           </div>
 
           <div class="teach-detail-box">
@@ -2391,8 +2503,9 @@ function renderZhLearnStep() {
   if (zhTeachAudio) {
     prefetchAudioSrc(zhTeachAudio.hk);
     prefetchAudioSrc(zhTeachAudio.tw);
+    prefetchAudioSrc(zhTeachAudio.mean);
     prefetchAudioSrc(zhTeachAudio.sent);
-    playAudioSrc(zhTeachAudio.hk);
+    playAudioSrc(zhTeachAudio.hk, zhTeachAudio.mean, 320);
   }
 
   const hkBtn = document.getElementById('btn-teach-cantonese');
@@ -2402,6 +2515,10 @@ function renderZhLearnStep() {
   const twBtn = document.getElementById('btn-teach-mandarin');
   if (twBtn && zhTeachAudio) {
     twBtn.addEventListener('click', () => playAudioSrc(zhTeachAudio.tw));
+  }
+  const meanBtn = document.getElementById('btn-teach-meaning');
+  if (meanBtn && zhTeachAudio) {
+    meanBtn.addEventListener('click', () => playAudioSrc(zhTeachAudio.mean));
   }
   const sentBtn = document.getElementById('btn-teach-sentence');
   if (sentBtn && zhTeachAudio) {
@@ -2684,18 +2801,17 @@ function renderEnLearnStep() {
               ${renderWordPictureHTML(q.word, true, 'lg')}
               <h2 class="teach-big-word is-en">${q.word}</h2>
             </div>
-            ${getEnTeachAudio(q.word) ? `
-              <div class="teach-voice-row">
-                <button class="voice-chip-btn" id="btn-teach-en-word" type="button">🔊 英文讀音</button>
-                ${q.zh ? '<button class="voice-chip-btn mandarin" id="btn-teach-en-zh-top" type="button">🗣️ 中文讀音</button>' : ''}
-              </div>
-            ` : ''}
+            <div class="teach-voice-row">
+              ${getEnTeachAudio(q.word) ? '<button class="voice-chip-btn" id="btn-teach-en-word" type="button">🔊 英文讀音</button>' : ''}
+              <button class="voice-chip-btn" id="btn-teach-en-spell-steps" type="button">🔤 逐個字母拼讀</button>
+              ${getEnTeachAudio(q.word) && q.zh ? '<button class="voice-chip-btn mandarin" id="btn-teach-en-zh-top" type="button">🗣️ 中文讀音</button>' : ''}
+            </div>
           </div>
 
           <div class="en-letters-strip">
-            ${letters.map((ch) => ch === ' '
+            ${letters.map((ch, idx) => ch === ' '
               ? '<span style="width:12px;"></span>'
-              : `<span class="en-letter-pill">${ch}</span>`
+              : `<button type="button" class="en-letter-pill is-clickable" data-letter-idx="${idx}" data-letter="${ch}" aria-label="Letter ${ch}">${ch}</button>`
             ).join('')}
           </div>
 
@@ -2737,6 +2853,10 @@ function renderEnLearnStep() {
   saveProgress();
 
   const enTeachAudio = getEnTeachAudio(q.word);
+  letters.forEach((ch) => {
+    const ls = getEnLetterAudio(ch);
+    if (ls) prefetchAudioSrc(ls);
+  });
   if (enTeachAudio) {
     prefetchAudioSrc(enTeachAudio.word);
     prefetchAudioSrc(enTeachAudio.zh);
@@ -2745,7 +2865,41 @@ function renderEnLearnStep() {
   }
   const enWordBtn = document.getElementById('btn-teach-en-word');
   if (enWordBtn && enTeachAudio) {
-    enWordBtn.addEventListener('click', () => playAudioSrc(enTeachAudio.word));
+    enWordBtn.addEventListener('click', () => {
+      stopSpellPlayback();
+      playAudioSrc(enTeachAudio.word);
+    });
+  }
+  const enSpellStepsBtn = document.getElementById('btn-teach-en-spell-steps');
+  const letterPillBtns = Array.from(document.querySelectorAll('.en-letter-pill.is-clickable'));
+  letterPillBtns.forEach((pillBtn) => {
+    pillBtn.addEventListener('click', () => {
+      stopSpellPlayback();
+      pillBtn.classList.add('is-active-letter');
+      const ls = getEnLetterAudio(pillBtn.dataset.letter);
+      if (ls) playAudioSrc(ls);
+      else playPopSfx();
+      spellPlaybackTimers.push(setTimeout(() => pillBtn.classList.remove('is-active-letter'), 520));
+    });
+  });
+  if (enSpellStepsBtn) {
+    enSpellStepsBtn.addEventListener('click', () => {
+      stopSpellPlayback();
+      const stepDelay = 520;
+      letterPillBtns.forEach((pillBtn, i) => {
+        spellPlaybackTimers.push(setTimeout(() => {
+          letterPillBtns.forEach((b) => b.classList.remove('is-active-letter'));
+          pillBtn.classList.add('is-active-letter');
+          const ls = getEnLetterAudio(pillBtn.dataset.letter);
+          if (ls) playAudioSrc(ls);
+          else playPopSfx();
+        }, i * stepDelay));
+      });
+      spellPlaybackTimers.push(setTimeout(() => {
+        letterPillBtns.forEach((b) => b.classList.remove('is-active-letter'));
+        if (enTeachAudio) playAudioSrc(enTeachAudio.word);
+      }, letterPillBtns.length * stepDelay + 260));
+    });
   }
   const enZhTopBtn = document.getElementById('btn-teach-en-zh-top');
   if (enZhTopBtn && enTeachAudio) {
@@ -3576,7 +3730,8 @@ function renderEnSpellQuestion(isExam = false) {
         <div class="clue-actions">
           <button class="mini-speak-btn" id="btn-speak-en-word" type="button">🔊 聽英文發音</button>
           <button class="mini-speak-btn" id="btn-speak-en-meaning" type="button">🔊 聽中文意思</button>
-          ${!isExam ? '<button class="hint-btn" id="btn-peek-spell">👁️ 偷睇串法提示</button>' : ''}
+          ${!isExam ? '<button class="hint-btn" id="btn-spell-next-hint" type="button">💡 提示下個字母</button>' : ''}
+          ${!isExam ? '<button class="hint-btn" id="btn-peek-spell" type="button">👁️ 偷睇串法提示</button>' : ''}
         </div>
       </div>
 
@@ -3613,19 +3768,139 @@ function renderEnSpellQuestion(isExam = false) {
   const picked = [];
   let wrongAttempts = 0;
   const slotEls = Array.from(document.querySelectorAll('#spell-slots .spell-slot'));
+  const tileEls = Array.from(document.querySelectorAll('#spell-tiles .letter-tile'));
   const feedback = document.getElementById('feedback-banner');
+
+  tiles.forEach((ch) => {
+    const ls = getEnLetterAudio(ch);
+    if (ls) prefetchAudioSrc(ls);
+  });
+
+  function updateSpellHintHighlight() {
+    tileEls.forEach((btn) => btn.classList.remove('is-hint-target'));
+    if (isExam || wrongAttempts < 2 || state.answeredCorrectly) return;
+    const expected = targetLetters[picked.length];
+    if (!expected) return;
+    const matchBtn = tileEls.find((btn) => !btn.classList.contains('used-tile') && btn.dataset.letter === expected);
+    if (matchBtn) matchBtn.classList.add('is-hint-target');
+  }
 
   function syncSpellSlots() {
     slotEls.forEach((slotEl, i) => {
       slotEl.textContent = picked[i] ? picked[i].letter : '_';
       slotEl.classList.toggle('filled', Boolean(picked[i]));
+      slotEl.classList.remove('slot-wrong');
     });
+    updateSpellHintHighlight();
   }
 
   function clearSpellPicked() {
     picked.forEach((p) => p.tileBtn.classList.remove('used-tile'));
     picked.length = 0;
     syncSpellSlots();
+  }
+
+  function pickSpellTile(tileBtn, speakLetter = true) {
+    if (state.answeredCorrectly || picked.length >= targetLetters.length) return;
+    const letter = tileBtn.dataset.letter;
+    const ls = speakLetter ? getEnLetterAudio(letter) : null;
+    if (ls) playAudioSrc(ls);
+    else playPopSfx();
+
+    tileBtn.classList.add('used-tile');
+    tileBtn.classList.remove('is-hint-target');
+    picked.push({ letter, tileBtn });
+    syncSpellSlots();
+
+    if (picked.length === targetLetters.length) {
+      const formed = picked.map((p) => p.letter).join('');
+      if (formed === targetComparable) {
+        state.answeredCorrectly = true;
+        tileEls.forEach((btn) => btn.classList.remove('is-hint-target'));
+        slotEls.forEach((s) => s.classList.add('correct'));
+        playSuccessCue();
+        state.stars += 2;
+        awardHoney(1, tileBtn);
+        recordLearnedEnglish(q);
+        if (isExam) {
+          recordEnReviewOutcome(q.word, true);
+          state.reviewResults[state.qIndex] = { word: q.word, passed: true, item: q };
+          renderProgressDots();
+        }
+        saveProgress();
+        updateTopBarUI();
+
+        const zhPart = q.zh ? `（${q.zh}）` : '';
+        feedback.className = 'feedback-banner success';
+        feedback.innerHTML = `<span>🎉 Well done! "<strong>${q.word}</strong>"${zhPart}</span>`;
+        const enTa = getEnTeachAudio(q.word);
+        if (enTa) {
+          appendFeedbackAudioButtons(feedback, [
+            { label: '🔊 聽發音', src: enTa.word },
+            { label: '🔊 聽例句', src: enTa.sent }
+          ]);
+        }
+        appendNextButton();
+      } else if (isExam) {
+        state.answeredCorrectly = true;
+        playWrongCue();
+        recordEnReviewOutcome(q.word, false);
+        state.reviewResults[state.qIndex] = { word: q.word, passed: false, item: q };
+        renderProgressDots();
+        saveProgress();
+
+        feedback.className = 'feedback-banner hint';
+        feedback.innerHTML = `<span>📌 Spelled "${formed}". Correct spelling: "<strong>${q.word}</strong>"</span>`;
+        const enTa = getEnTeachAudio(q.word);
+        if (enTa) appendFeedbackAudioButtons(feedback, [{ label: '🔊 聽正確發音', src: enTa.word }]);
+        appendNextButton();
+      } else {
+        wrongAttempts += 1;
+        playWrongCue();
+        let mismatchCount = 0;
+        slotEls.forEach((s, i) => {
+          if (picked[i] && picked[i].letter !== targetLetters[i]) {
+            s.classList.add('slot-wrong');
+            mismatchCount += 1;
+          }
+        });
+        feedback.className = 'feedback-banner hint';
+        if (wrongAttempts === 1) {
+          feedback.textContent = `你串咗 "${formed}"，有 ${mismatchCount} 個位置未啱喎！再慢慢試一次！`;
+        } else {
+          feedback.textContent = `仲未啱呀！下面閃緊金色光框嘅係下一個正確字母，亦可以撳「💡 提示下個字母」！`;
+        }
+        setTimeout(() => {
+          if (!state.answeredCorrectly) clearSpellPicked();
+        }, 800);
+      }
+    }
+  }
+
+  const nextHintBtn = document.getElementById('btn-spell-next-hint');
+  if (nextHintBtn && !isExam) {
+    nextHintBtn.addEventListener('click', () => {
+      if (state.answeredCorrectly) return;
+      // Rewind any mismatched suffix back to the longest valid prefix
+      let validPrefixLen = 0;
+      while (validPrefixLen < picked.length && picked[validPrefixLen].letter === targetLetters[validPrefixLen]) {
+        validPrefixLen += 1;
+      }
+      while (picked.length > validPrefixLen) {
+        const removed = picked.pop();
+        removed.tileBtn.classList.remove('used-tile');
+      }
+      syncSpellSlots();
+
+      const expected = targetLetters[picked.length];
+      if (!expected) return;
+      const matchBtn = tileEls.find((btn) => !btn.classList.contains('used-tile') && btn.dataset.letter === expected);
+      if (matchBtn) {
+        feedback.className = 'feedback-banner neutral';
+        feedback.textContent = `💡 小幫手已幫你填入第 ${picked.length + 1} 個字母 "${expected}"！`;
+        pickSpellTile(matchBtn, true);
+      }
+    });
   }
 
   slotEls.forEach((slotEl) => {
@@ -3638,71 +3913,8 @@ function renderEnSpellQuestion(isExam = false) {
     });
   });
 
-  document.querySelectorAll('#spell-tiles .letter-tile').forEach((tileBtn) => {
-    tileBtn.addEventListener('click', () => {
-      if (state.answeredCorrectly || picked.length >= targetLetters.length) return;
-      const letter = tileBtn.dataset.letter;
-      playPopSfx();
-      tileBtn.classList.add('used-tile');
-      picked.push({ letter, tileBtn });
-      syncSpellSlots();
-
-      if (picked.length === targetLetters.length) {
-        const formed = picked.map((p) => p.letter).join('');
-        if (formed === targetComparable) {
-          state.answeredCorrectly = true;
-          slotEls.forEach((s) => s.classList.add('correct'));
-          playSuccessCue();
-          state.stars += 2;
-          awardHoney(1, tileBtn);
-          recordLearnedEnglish(q);
-          if (isExam) {
-            recordEnReviewOutcome(q.word, true);
-            state.reviewResults[state.qIndex] = { word: q.word, passed: true, item: q };
-            renderProgressDots();
-          }
-          saveProgress();
-          updateTopBarUI();
-
-          const zhPart = q.zh ? `（${q.zh}）` : '';
-          feedback.className = 'feedback-banner success';
-          feedback.innerHTML = `<span>🎉 Well done! "<strong>${q.word}</strong>"${zhPart}</span>`;
-          const enTa = getEnTeachAudio(q.word);
-          if (enTa) {
-            appendFeedbackAudioButtons(feedback, [
-              { label: '🔊 聽發音', src: enTa.word },
-              { label: '🔊 聽例句', src: enTa.sent }
-            ]);
-          }
-          appendNextButton();
-        } else if (isExam) {
-          state.answeredCorrectly = true;
-          playWrongCue();
-          recordEnReviewOutcome(q.word, false);
-          state.reviewResults[state.qIndex] = { word: q.word, passed: false, item: q };
-          renderProgressDots();
-          saveProgress();
-
-          feedback.className = 'feedback-banner hint';
-          feedback.innerHTML = `<span>📌 Spelled "${formed}". Correct spelling: "<strong>${q.word}</strong>"</span>`;
-          const enTa = getEnTeachAudio(q.word);
-          if (enTa) appendFeedbackAudioButtons(feedback, [{ label: '🔊 聽正確發音', src: enTa.word }]);
-          appendNextButton();
-        } else {
-          wrongAttempts += 1;
-          playWrongCue();
-          feedback.className = 'feedback-banner hint';
-          if (wrongAttempts === 1) {
-            feedback.textContent = `你串咗 "${formed}" 喎，仲差少少！再慢慢試一次！`;
-          } else {
-            feedback.textContent = `仲未啱呀！檢查下呢 ${targetLetters.length} 個字母次序，需要幫手可以撳「偷睇串法提示」！`;
-          }
-          setTimeout(() => {
-            if (!state.answeredCorrectly) clearSpellPicked();
-          }, 700);
-        }
-      }
-    });
+  tileEls.forEach((tileBtn) => {
+    tileBtn.addEventListener('click', () => pickSpellTile(tileBtn, true));
   });
 }
 
@@ -4683,23 +4895,29 @@ function handleAccessoryClick(accId) {
 
 const BEHAVIOR_LABELS = {
   walk: '周圍散步探索中',
-  chase: '追逐玩具奔跑中！',
+  chase: '鬥快追逐玩具中！',
   idle: '四周張望發呆中',
-  nap: '眯埋眼打盹瞓覺中 💤',
+  nap: '趴喺軟綿綿貓窩甜甜瞓覺中 💤',
   groom: '乖巧舔毛梳洗中',
-  bliss: '聞住貓草超放鬆呼嚕中 🌿',
-  hop: '精力十足跳起玩耍！'
+  bliss: '踩踩貓窩搵好位瞓覺中 🛏️',
+  belly: '躺低露出軟綿綿肚腩任摸中 🥰',
+  hop: '飛撲逗貓棒彈起玩耍！',
+  social: '兩隻貓咪開心打招呼互動中 💕'
 };
 
 const playroomSim = {
   rafId: null,
   lastTs: 0,
-  toyMode: 'free', // free | laser | wand | yarn | catnip
+  toyMode: 'free', // free | laser | wand | yarn | bed
+  lightsOff: false,
+  socialCooldown: 4,
   pointerX: 460,
   pointerY: 255,
   pointerActive: false,
   yarn: null,
-  catnip: null,
+  bed: null,
+  laserWinner: null,
+  lastLaserDot: { x: 460, y: 255 },
   actors: {},
   arenaBoundOnce: false
 };
@@ -4775,6 +4993,11 @@ function createPlayroomActorsDOM() {
     el.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       handlePetPlayroomCat(cat.id, e);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (actor.behavior === 'belly') {
+        handleBellyRubMotion(cat.id, e);
+      }
     });
     layer.appendChild(el);
     actor.el = el;
@@ -4969,11 +5192,12 @@ function pickNextCatBehavior(actor) {
   } else {
     // cousin_bro is playful and restless
     if (r < 0.18) {
-      actor.behavior = 'hop';
-      actor.vz = 230;
-      actor.timer = 1.1;
+      actor.behavior = 'walk';
+      actor.targetX = b.minX + Math.random() * (b.maxX - b.minX);
+      actor.targetY = b.minY + Math.random() * (b.maxY - b.minY);
+      actor.timer = 2.6;
       setActorMood(actor, 'excited');
-      showActorBubble(actor, '喵！表弟跳高高！⚡', 1.8);
+      showActorBubble(actor, '喵！表弟圍住房間巡邏啦！🐾', 1.8);
     } else if (r < 0.30) {
       actor.behavior = 'groom';
       actor.timer = 2.0 + Math.random() * 1.2;
@@ -5007,19 +5231,25 @@ function setPlayroomToyMode(toyId) {
   });
 
   if (arena) {
-    arena.classList.remove('toy-laser', 'toy-wand', 'toy-yarn', 'toy-catnip', 'toy-free');
+    arena.classList.remove('toy-laser', 'toy-wand', 'toy-yarn', 'toy-bed', 'toy-free');
     arena.classList.add(`toy-${toyId}`);
   }
 
-  // Clear old yarn / catnip props when switching away
+  // Clear old yarn / bed props when switching away
   [effectsLayer, actorsLayer].forEach((layer) => {
-    if (layer) layer.querySelectorAll('.physics-yarn-ball, .catnip-pillow-prop').forEach((n) => n.remove());
+    if (layer) layer.querySelectorAll('.physics-yarn-ball, .cat-bed-prop').forEach((n) => n.remove());
   });
   playroomSim.yarn = null;
-  playroomSim.catnip = null;
+  playroomSim.bed = null;
+  playroomSim.laserWinner = null;
   Object.values(playroomSim.actors).forEach((actor) => {
-    actor.catnipSettledTime = 0;
-    actor.catnipNapped = false;
+    actor.bedSettledTime = 0;
+    actor.bedNapped = false;
+    actor.laserSprint = 1.85 + Math.random() * 0.72;
+    if ((toyId === 'laser' || toyId === 'wand') && actor.behavior === 'belly') {
+      actor.behavior = 'chase';
+      setActorMood(actor, 'excited');
+    }
   });
 
   if (pointerProp) {
@@ -5028,6 +5258,7 @@ function setPlayroomToyMode(toyId) {
       pointerProp.classList.remove('hidden');
       playroomSim.pointerX = b.w * 0.5;
       playroomSim.pointerY = b.h * 0.72;
+      playroomSim.lastLaserDot = { x: playroomSim.pointerX, y: playroomSim.pointerY };
       playroomSim.pointerActive = true;
     } else if (toyId === 'wand') {
       pointerProp.innerHTML = '<div class="pointer-wand-prop">🪶</div>';
@@ -5055,25 +5286,24 @@ function setPlayroomToyMode(toyId) {
       rot: 0,
       el: yarnEl
     };
-  } else if (toyId === 'catnip' && (actorsLayer || effectsLayer)) {
+  } else if (toyId === 'bed' && (effectsLayer || actorsLayer)) {
     const cx = b.w * 0.5;
-    const cy = Math.min(b.maxY - 14, Math.max(b.minY + 66, b.h * 0.80));
-    const pil = document.createElement('div');
-    pil.className = 'catnip-pillow-prop';
-    pil.innerHTML = '<span class="catnip-leaf">🌿</span><span class="catnip-tag">貓草</span>';
-    pil.style.left = `${cx}px`;
-    pil.style.top = `${cy}px`;
-    pil.style.zIndex = String(20 + Math.round(cy));
-    (actorsLayer || effectsLayer).appendChild(pil);
-    playroomSim.catnip = { x: cx, y: cy, el: pil };
+    const cy = Math.min(b.maxY - 6, Math.max(b.minY + 46, b.h * 0.77));
+    const bedEl = document.createElement('div');
+    bedEl.className = 'cat-bed-prop';
+    bedEl.innerHTML = '<div class="cat-bed-inner"></div><span class="cat-bed-tag">🛏️ 軟綿綿貓窩</span>';
+    bedEl.style.left = `${cx}px`;
+    bedEl.style.top = `${cy}px`;
+    (effectsLayer || actorsLayer).appendChild(bedEl);
+    playroomSim.bed = { x: cx, y: cy, el: bedEl };
   }
 
   const logMessages = {
-    free: '💡 點擊任何一隻貓貓可以直接摸頭跳起；點地板空地會呼喚最近嘅貓貓行過嚟！',
-    laser: '🔴 移動滑鼠或手指喺房間入面畫圈，三隻貓貓就會即刻追住紅點跑！',
-    wand: '🪶 喺貓貓附近郁動逗貓棒，佢哋就會即時跳起撲羽毛！',
-    yarn: '🧶 毛線球喺地板碌緊啦！貓貓會追過去踢佢，點擊地板都可以丟去新方向！',
-    catnip: '🌿 放好貓草抱枕喇！三寶會圍喺抱枕兩邊同後面聞貓草，好快就會呼嚕瞓著～點地板可搬位置！'
+    free: '💡 點擊貓貓會躺地上露出肚腩畀你摸；點地板空地會呼喚最近嘅貓貓行過嚟！',
+    laser: '🔴 移動滑鼠或手指郁動紅點，三隻貓貓即刻無固定位置鬥快搶先撲中！',
+    wand: '🪶 喺貓貓附近郁動逗貓棒，佢哋就會即時跳起撲羽毛！（只有逗貓棒會令貓跳起）',
+    yarn: '🧶 毛線球喺地板碌緊啦！貓貓會追過去拍佢，點擊地板都可以丟去新方向！',
+    bed: '🛏️ 放好軟綿綿貓窩喇！三寶會行上去窩入面趴低瞓覺，點地板可以搬動貓窩位置！'
   };
   if (logEl && logMessages[toyId]) logEl.textContent = logMessages[toyId];
 
@@ -5082,6 +5312,150 @@ function setPlayroomToyMode(toyId) {
   if (toyId !== 'free') {
     recordPlayroomWishInteraction(document.querySelector(`.toy-btn[data-toy="${toyId}"]`));
   }
+}
+
+function syncPlayroomLightsUI() {
+  const arena = document.getElementById('playroom-arena');
+  const btn = document.getElementById('btn-playroom-lights');
+  if (arena) arena.classList.toggle('is-night', playroomSim.lightsOff);
+  if (btn) {
+    btn.classList.toggle('is-night', playroomSim.lightsOff);
+    btn.textContent = playroomSim.lightsOff ? '☀️ 開燈醒神' : '🌙 關燈瞓覺';
+  }
+}
+
+function setPlayroomLights(off) {
+  playroomSim.lightsOff = Boolean(off);
+  syncPlayroomLightsUI();
+  const logEl = document.getElementById('playroom-activity-log');
+  const activeCat = getActiveCat();
+  const activeActor = playroomSim.actors[state.activeCat];
+
+  if (playroomSim.lightsOff) {
+    if (playroomSim.toyMode !== 'bed') {
+      setPlayroomToyMode('bed');
+    }
+    if (activeActor) {
+      showActorBubble(activeActor, '晚安呀小主人！關燈齊齊瞓覺覺…Zzz 🌙💤', 3.4);
+    }
+    if (logEl) {
+      logEl.textContent = '🌙 已關燈！夜燈照住軟綿綿貓窩，三寶安心入睡中 💤';
+    }
+    playTone(392, 0.14, 'sine', 0, 0.06);
+    playTone(329.63, 0.18, 'sine', 0.12, 0.05);
+    recordPlayroomWishInteraction(document.getElementById('btn-playroom-lights'));
+  } else {
+    if (playroomSim.toyMode === 'bed') {
+      setPlayroomToyMode('free');
+    }
+    Object.values(playroomSim.actors).forEach((actor) => {
+      if (actor.behavior === 'nap' || actor.behavior === 'bliss') {
+        actor.behavior = 'idle';
+        actor.timer = 1.6;
+        setActorMood(actor, 'happy');
+      }
+    });
+    if (activeActor) {
+      showActorBubble(activeActor, '☀️ 開燈啦！我哋瞓飽精靈晒！', 2.8);
+      spawnActorHearts(activeActor, ['☀️', '✨']);
+    }
+    if (logEl) {
+      logEl.textContent = `☀️ 已開燈！${activeCat.name} 同屋企貓咪醒神起身繼續玩耍！`;
+    }
+    playTone(523.25, 0.09, 'triangle', 0, 0.07);
+    playTone(659.25, 0.11, 'triangle', 0.08, 0.07);
+  }
+  renderPlayroomFocusDockStatus();
+}
+
+function triggerCatSocialEasterEgg(actorA, actorB) {
+  const metaA = CATS.find((c) => c.id === actorA.id) || { id: actorA.id, name: actorA.id };
+  const metaB = CATS.find((c) => c.id === actorB.id) || { id: actorB.id, name: actorB.id };
+  const outfitA = getCatWardrobe(actorA.id).outfit;
+  const outfitB = getCatWardrobe(actorB.id).outfit;
+  const outfitInfoA = outfitA ? CAT_OUTFITS.find((o) => o.id === outfitA) : null;
+  const outfitInfoB = outfitB ? CAT_OUTFITS.find((o) => o.id === outfitB) : null;
+
+  const eggs = [
+    {
+      msgA: `聞下${metaB.name}鼻仔~ 💕`,
+      msgB: 'hehe 好痕呀！💕',
+      moodA: 'happy',
+      moodB: 'excited',
+      log: '偷偷互相聞鼻仔打招呼！💕'
+    },
+    {
+      msgA: `幫${metaB.name}舔靚啲毛毛~ ✨`,
+      msgB: '好舒服呀多謝你！🐾',
+      moodA: 'groom',
+      moodB: 'bliss',
+      log: '互相舔毛梳洗，感情超好！✨'
+    },
+    {
+      msgA: '你今日最想食咩零食？🐟',
+      msgB: '小魚乾同肉泥我都想食！！😋',
+      moodA: 'happy',
+      moodB: 'excited',
+      log: '秘密傾緊今日最想食嘅零食！🐟'
+    }
+  ];
+
+  if (actorA.id === 'cousin_bro' || actorB.id === 'cousin_bro') {
+    const broIsA = actorA.id === 'cousin_bro';
+    eggs.push({
+      msgA: broIsA ? '一陣鬥快跑贏唔贏到我？⚡' : '唔好跑太快撞親呀！🐾',
+      msgB: broIsA ? '你唔好跑太快呀！🐾' : '我跑得超快㗎！⚡',
+      moodA: broIsA ? 'excited' : 'happy',
+      moodB: broIsA ? 'happy' : 'excited',
+      log: '發出可愛小短跑挑戰！⚡'
+    });
+  }
+
+  if (outfitInfoB) {
+    eggs.push({
+      msgA: `${metaB.name}件「${outfitInfoB.name}」好靚！👗`,
+      msgB: '多謝誇獎！小主人幫我揀㗎 ✨',
+      moodA: 'happy',
+      moodB: 'bliss',
+      log: `讚美緊新衫「${outfitInfoB.name}」！👗`
+    });
+  } else if (outfitInfoA) {
+    eggs.push({
+      msgA: '小主人幫我著咗新衫呀！✨',
+      msgB: `好有型呀「${outfitInfoA.name}」！👗`,
+      moodA: 'bliss',
+      moodB: 'happy',
+      log: `一齊欣賞「${outfitInfoA.name}」造型！👗`
+    });
+  }
+
+  const pick = eggs[Math.floor(Math.random() * eggs.length)];
+  actorA.behavior = 'social';
+  actorB.behavior = 'social';
+  actorA.timer = 2.9;
+  actorB.timer = 2.9;
+  actorA.facing = actorB.x >= actorA.x ? 1 : -1;
+  actorB.facing = -actorA.facing;
+  setActorMood(actorA, pick.moodA);
+  setActorMood(actorB, pick.moodB);
+
+  spawnFloorRipple((actorA.x + actorB.x) / 2, (actorA.y + actorB.y) / 2 - 22, '💕');
+  spawnActorHearts(actorA, ['💕', '✨']);
+  spawnActorHearts(actorB, ['💕', '🐾']);
+  showActorBubble(actorA, pick.msgA, 2.7);
+  setTimeout(() => {
+    if (playroomSim.rafId && actorB.behavior === 'social') {
+      showActorBubble(actorB, pick.msgB, 2.4);
+    }
+  }, 520);
+
+  playTone(587.33, 0.07, 'sine', 0, 0.05);
+  playTone(739.99, 0.08, 'sine', 0.07, 0.05);
+  const logEl = document.getElementById('playroom-activity-log');
+  if (logEl) {
+    logEl.textContent = `✨ 互動彩蛋：${metaA.name} 同 ${metaB.name} ${pick.log}`;
+  }
+  playroomSim.socialCooldown = 9.5;
 }
 
 function bindPlayroomArenaEvents() {
@@ -5098,6 +5472,15 @@ function bindPlayroomArenaEvents() {
     playroomSim.pointerX = px;
     playroomSim.pointerY = Math.max(b.minY - 35, py);
     playroomSim.pointerActive = true;
+    if (playroomSim.toyMode === 'laser' && playroomSim.lastLaserDot) {
+      if (Math.hypot(px - playroomSim.lastLaserDot.x, playroomSim.pointerY - playroomSim.lastLaserDot.y) > 28) {
+        playroomSim.laserWinner = null;
+        playroomSim.lastLaserDot = { x: px, y: playroomSim.pointerY };
+        Object.values(playroomSim.actors).forEach((actor) => {
+          actor.laserSprint = 1.85 + Math.random() * 0.72;
+        });
+      }
+    }
   };
 
   arena.addEventListener('pointermove', updatePointer);
@@ -5134,27 +5517,34 @@ function bindPlayroomArenaEvents() {
       spawnFloorRipple(fx, fy, '🧶');
       playPopSfx();
       recordPlayroomWishInteraction(arena);
-    } else if (playroomSim.toyMode === 'catnip' && playroomSim.catnip) {
-      const cx = Math.max(b.minX + 74, Math.min(b.maxX - 74, fx));
-      const cy = Math.max(b.minY + 60, Math.min(b.maxY - 10, fy));
-      playroomSim.catnip.x = cx;
-      playroomSim.catnip.y = cy;
-      playroomSim.catnip.el.style.left = `${cx}px`;
-      playroomSim.catnip.el.style.top = `${cy}px`;
-      playroomSim.catnip.el.style.zIndex = String(20 + Math.round(cy));
+    } else if (playroomSim.toyMode === 'bed' && playroomSim.bed) {
+      const cx = Math.max(b.minX + 86, Math.min(b.maxX - 86, fx));
+      const cy = Math.max(b.minY + 34, Math.min(b.maxY - 6, fy));
+      playroomSim.bed.x = cx;
+      playroomSim.bed.y = cy;
+      playroomSim.bed.el.style.left = `${cx}px`;
+      playroomSim.bed.el.style.top = `${cy}px`;
       Object.values(playroomSim.actors).forEach((actor) => {
-        actor.catnipSettledTime = 0;
-        actor.catnipNapped = false;
+        actor.bedSettledTime = 0;
+        actor.bedNapped = false;
       });
-      spawnFloorRipple(cx, cy, '🌿');
+      spawnFloorRipple(cx, cy, '🛏️');
       recordPlayroomWishInteraction(arena);
-    } else if (playroomSim.toyMode === 'laser' || playroomSim.toyMode === 'wand') {
-      spawnFloorRipple(fx, fy, playroomSim.toyMode === 'laser' ? '✨' : '🪶');
+    } else if (playroomSim.toyMode === 'wand') {
+      spawnFloorRipple(fx, fy, '🪶');
       Object.values(playroomSim.actors).forEach((actor) => {
         if (Math.hypot(actor.x - fx, actor.y - fy) < 150 && actor.z === 0) {
           actor.vz = 240;
           setActorMood(actor, 'excited');
         }
+      });
+      recordPlayroomWishInteraction(arena);
+    } else if (playroomSim.toyMode === 'laser') {
+      spawnFloorRipple(fx, fy, '🔴');
+      playroomSim.laserWinner = null;
+      playroomSim.lastLaserDot = { x: fx, y: fy };
+      Object.values(playroomSim.actors).forEach((actor) => {
+        actor.laserSprint = 1.85 + Math.random() * 0.72;
       });
       recordPlayroomWishInteraction(arena);
     }
@@ -5190,6 +5580,26 @@ function updatePlayroomFrame(ts) {
   }
 
   const actorList = Object.values(playroomSim.actors);
+  if (playroomSim.socialCooldown > 0) {
+    playroomSim.socialCooldown = Math.max(0, playroomSim.socialCooldown - dt);
+  }
+  if (playroomSim.toyMode === 'free' && !playroomSim.lightsOff && playroomSim.socialCooldown <= 0) {
+    for (let i = 0; i < actorList.length; i += 1) {
+      let triggered = false;
+      for (let j = i + 1; j < actorList.length; j += 1) {
+        const a = actorList[i];
+        const c = actorList[j];
+        const busyStates = ['belly', 'nap', 'bliss', 'social', 'chase'];
+        if (busyStates.includes(a.behavior) || busyStates.includes(c.behavior)) continue;
+        if (Math.hypot(a.x - c.x, a.y - c.y) < 114) {
+          triggerCatSocialEasterEgg(a, c);
+          triggered = true;
+          break;
+        }
+      }
+      if (triggered) break;
+    }
+  }
 
   actorList.forEach((actor, idx) => {
     // Bubble fade timer
@@ -5205,23 +5615,35 @@ function updatePlayroomFrame(ts) {
 
     // Override targets in active toy modes
     let chaseSpeedMult = 1;
-    if (playroomSim.toyMode === 'laser') {
-      const offsets = [{ dx: -92, dy: -22 }, { dx: 92, dy: -20 }, { dx: 0, dy: 34 }];
-      const off = offsets[idx] || { dx: 0, dy: 0 };
-      const tx = Math.max(b.minX, Math.min(b.maxX, playroomSim.pointerX + off.dx));
-      const ty = Math.max(b.minY, Math.min(b.maxY, playroomSim.pointerY + off.dy));
-      actor.targetX = tx;
-      actor.targetY = ty;
-      const dist = Math.hypot(tx - actor.x, ty - actor.y);
-      if (dist > 14) {
+    if (actor.behavior === 'belly' && playroomSim.toyMode !== 'wand' && playroomSim.toyMode !== 'laser') {
+      actor.timer -= dt;
+      if (actor.timer <= 0) {
+        pickNextCatBehavior(actor);
+      }
+    } else if (playroomSim.toyMode === 'laser') {
+      const dotX = Math.max(b.minX, Math.min(b.maxX, playroomSim.pointerX));
+      const dotY = Math.max(b.minY, Math.min(b.maxY, playroomSim.pointerY));
+      const distToDot = Math.hypot(dotX - actor.x, dotY - actor.y);
+      const isWinner = playroomSim.laserWinner === actor.id;
+      const arriveRadius = (!playroomSim.laserWinner || isWinner) ? 18 : 38;
+      if (distToDot <= 24 && !playroomSim.laserWinner) {
+        playroomSim.laserWinner = actor.id;
+        spawnFloorRipple(dotX, dotY, '🏆');
+        playTone(880, 0.08, 'triangle', 0, 0.06);
+        const catMeta = CATS.find((c) => c.id === actor.id);
+        showActorBubble(actor, `${catMeta ? catMeta.name : '我'}搶先捉到紅點啦！🏆`, 1.7);
+      }
+      if (distToDot > arriveRadius) {
+        actor.targetX = dotX;
+        actor.targetY = dotY;
         actor.behavior = 'chase';
       } else {
         actor.behavior = 'idle';
-        if (Math.abs(playroomSim.pointerX - actor.x) > 12) {
-          actor.facing = playroomSim.pointerX >= actor.x ? 1 : -1;
+        if (Math.abs(dotX - actor.x) > 10) {
+          actor.facing = dotX >= actor.x ? 1 : -1;
         }
       }
-      chaseSpeedMult = 1.7;
+      chaseSpeedMult = actor.laserSprint || (actor.id === 'cousin_bro' ? 2.3 : actor.id === 'cousin_sis' ? 2.05 : 1.85);
       setActorMood(actor, 'excited');
     } else if (playroomSim.toyMode === 'wand') {
       const offsets = [{ dx: -88, dy: 26 }, { dx: 88, dy: 24 }, { dx: 0, dy: 44 }];
@@ -5250,46 +5672,45 @@ function updatePlayroomFrame(ts) {
         const angle = Math.atan2(yBall.y - actor.y, yBall.x - actor.x) + (Math.random() - 0.5) * 1.1;
         yBall.vx = Math.cos(angle) * 265;
         yBall.vy = Math.sin(angle) * 150;
-        actor.vz = 150;
         actor.hopCooldown = 0.7;
         playPopSfx();
         showActorBubble(actor, '我拍！🧶', 1.2);
       }
-    } else if (playroomSim.toyMode === 'catnip' && playroomSim.catnip) {
-      const sideSpread = b.w < 460 ? 92 : 126;
+    } else if (playroomSim.toyMode === 'bed' && playroomSim.bed) {
+      const sideSpread = b.w < 460 ? 64 : 84;
       const offsets = [
-        { dx: -sideSpread, dy: -8 },
-        { dx: 0, dy: -58 },
-        { dx: sideSpread, dy: -8 }
+        { dx: -sideSpread, dy: 2 },
+        { dx: 0, dy: -14 },
+        { dx: sideSpread, dy: 2 }
       ];
-      const off = offsets[idx] || { dx: 0, dy: -50 };
-      const tx = Math.max(b.minX, Math.min(b.maxX, playroomSim.catnip.x + off.dx));
-      const ty = Math.max(b.minY, Math.min(b.maxY, playroomSim.catnip.y + off.dy));
+      const off = offsets[idx] || { dx: 0, dy: -4 };
+      const tx = Math.max(b.minX, Math.min(b.maxX, playroomSim.bed.x + off.dx));
+      const ty = Math.max(b.minY, Math.min(b.maxY, playroomSim.bed.y + off.dy));
       actor.targetX = tx;
       actor.targetY = ty;
       const dist = Math.hypot(tx - actor.x, ty - actor.y);
       const isSettled = actor.behavior === 'bliss' || actor.behavior === 'nap';
-      const settleThreshold = isSettled ? 28 : 12;
+      const settleThreshold = isSettled ? 26 : 12;
       if (dist > settleThreshold) {
         actor.behavior = 'walk';
-        actor.catnipSettledTime = 0;
-        actor.catnipNapped = false;
+        actor.bedSettledTime = 0;
+        actor.bedNapped = false;
         setActorMood(actor, 'happy');
       } else {
-        if (Math.abs(playroomSim.catnip.x - actor.x) > 16) {
-          actor.facing = playroomSim.catnip.x >= actor.x ? 1 : -1;
+        if (Math.abs(playroomSim.bed.x - actor.x) > 14) {
+          actor.facing = playroomSim.bed.x >= actor.x ? 1 : -1;
         }
-        actor.catnipSettledTime = (actor.catnipSettledTime || 0) + dt;
-        if (actor.catnipSettledTime < 0.9) {
+        actor.bedSettledTime = (actor.bedSettledTime || 0) + dt;
+        if (actor.bedSettledTime < 0.7) {
           actor.behavior = 'bliss';
           setActorMood(actor, 'bliss');
         } else {
           actor.behavior = 'nap';
           setActorMood(actor, 'nap');
-          if (!actor.catnipNapped) {
-            actor.catnipNapped = true;
+          if (!actor.bedNapped) {
+            actor.bedNapped = true;
             if (actor.id === 'cousin_sis') {
-              showActorBubble(actor, '聞住貓草抱枕呼嚕瞓著咗 💤', 2.8);
+              showActorBubble(actor, '軟綿綿貓窩好舒服…Zzz 💤', 2.8);
             }
           }
         }
@@ -5320,19 +5741,35 @@ function updatePlayroomFrame(ts) {
       }
     }
 
-    // Gentle cat-to-cat separation when roaming/chasing so settled cats never jitter
-    if (actor.behavior !== 'bliss' && actor.behavior !== 'nap') {
-      actorList.forEach((other) => {
-        if (other.id === actor.id) return;
-        const sx = actor.x - other.x;
-        const sy = actor.y - other.y;
-        const sDist = Math.hypot(sx, sy);
-        if (sDist > 0.1 && sDist < 96) {
-          const push = (96 - sDist) * 1.6 * dt;
-          actor.x = Math.max(b.minX, Math.min(b.maxX, actor.x + (sx / sDist) * push));
-          actor.y = Math.max(b.minY, Math.min(b.maxY, actor.y + (sy / sDist) * push));
-        }
-      });
+    // Non-blocking separation: tangential sidestep during laser race; gentle spacing in other active modes
+    if (actor.behavior !== 'bliss' && actor.behavior !== 'nap' && actor.behavior !== 'belly') {
+      if (playroomSim.toyMode === 'laser') {
+        actorList.forEach((other) => {
+          if (other.id === actor.id) return;
+          const sx = actor.x - other.x;
+          const sy = actor.y - other.y;
+          const sDist = Math.hypot(sx, sy);
+          if (sDist > 0.1 && sDist < 34) {
+            const slide = (34 - sDist) * 1.4 * dt;
+            const sign = actor.id < other.id ? 1 : -1;
+            actor.x = Math.max(b.minX, Math.min(b.maxX, actor.x + (-sy / sDist) * slide * sign));
+            actor.y = Math.max(b.minY, Math.min(b.maxY, actor.y + (sx / sDist) * slide * sign));
+          }
+        });
+      } else {
+        actorList.forEach((other) => {
+          if (other.id === actor.id) return;
+          const sx = actor.x - other.x;
+          const sy = actor.y - other.y;
+          const sDist = Math.hypot(sx, sy);
+          const minGap = (actor.behavior === 'social' && other.behavior === 'social') ? 76 : 96;
+          if (sDist > 0.1 && sDist < minGap) {
+            const push = (minGap - sDist) * 1.6 * dt;
+            actor.x = Math.max(b.minX, Math.min(b.maxX, actor.x + (sx / sDist) * push));
+            actor.y = Math.max(b.minY, Math.min(b.maxY, actor.y + (sy / sDist) * push));
+          }
+        });
+      }
     }
 
     // Vertical jump physics (2.5D Z height)
@@ -5364,7 +5801,7 @@ function updatePlayroomFrame(ts) {
       if (rig) {
         const bob = moving ? -Math.abs(Math.sin(actor.stridePhase)) * 3.2 : 0;
         const totalLift = -actor.z + bob;
-        if (actor.visualMood === 'nap') {
+        if (actor.visualMood === 'nap' || actor.visualMood === 'belly') {
           rig.style.transform = `translateY(${(-actor.z + 4).toFixed(1)}px)`;
         } else {
           rig.style.transform = `translateY(${totalLift.toFixed(1)}px)`;
@@ -5424,13 +5861,101 @@ function stopPlayroomLoop() {
   }
 }
 
+function greetPlayroomOnOpen() {
+  const cat = getActiveCat();
+  const actor = playroomSim.actors[cat.id];
+  const logEl = document.getElementById('playroom-activity-log');
+  if (!actor) return;
+
+  const hour = new Date().getHours();
+  let greeting = '';
+  if (playroomSim.lightsOff) {
+    greeting = `Zzz…夜深喇，${cat.name} 等緊同你一齊蓋被被瞓覺覺 🌙`;
+  } else if (hour >= 5 && hour < 12) {
+    greeting = `早晨呀小主人！${cat.name} 今日一早就準備好同你玩同傾計！☀️`;
+  } else if (hour >= 12 && hour < 18) {
+    greeting = `午安呀！${cat.name} 掛住你啦，嚟摸下我肚腩定一齊玩好？🌤️`;
+  } else if (hour >= 18 && hour < 22) {
+    greeting = `晚上好呀！溫完書嚟同${cat.name}放鬆傾下計、換新衫啦！🌆`;
+  } else {
+    greeting = `夜深啦！試下撳右上角「🌙 關燈瞓覺」陪三寶一齊瞓覺啦？🌙`;
+  }
+
+  showActorBubble(actor, greeting, 4.2);
+  if (logEl) logEl.textContent = `👋 ${cat.name}同你打招呼：「${greeting}」`;
+}
+
+function handlePlayroomChat(topic) {
+  const cat = getActiveCat();
+  const actor = playroomSim.actors[cat.id];
+  const logEl = document.getElementById('playroom-activity-log');
+  const look = getCatWardrobe(cat.id);
+  const outfit = look.outfit ? CAT_OUTFITS.find((o) => o.id === look.outfit) : null;
+  const fedCount = (state.catFedCounts && state.catFedCounts[cat.id]) || 0;
+  const totalWords = (state.learnedWords ? state.learnedWords.length : 0) + (state.learnedEnWords ? state.learnedEnWords.length : 0);
+
+  let reply = '';
+  if (topic === 'greet') {
+    const greetsByCat = {
+      captain: [
+        '喵嗚～小主人返嚟探我哋啦！要摸下我隻軟耳仔嗎？🐾',
+        'Hi 小主人！今日隊長我都一樣咁有精神，隨時出發去冒險！🚀'
+      ],
+      cousin_sis: [
+        '哈囉呀～表妹好掛住你呀！今日有冇幫我著靚靚裙仔呀？🎀',
+        '喵～見返你真開心，我轉個圈圈俾你睇！💖'
+      ],
+      cousin_bro: [
+        'Yo！表弟到場！你想玩逗貓棒定雷射筆先？⚡',
+        '喵哈哈！小主人嚟陪我玩呀，我今日跑得特別快！🐾'
+      ]
+    };
+    const pool = greetsByCat[cat.id] || ['喵嗚～見到你真好！💕'];
+    reply = pool[Math.floor(Math.random() * pool.length)];
+    if (actor) setActorMood(actor, 'happy');
+  } else if (topic === 'mood') {
+    if (playroomSim.lightsOff || (actor && actor.behavior === 'nap')) {
+      reply = '依家暖笠笠又靜靜地，好啱同你齊齊發個甜夢呀…Zzz 💤';
+    } else if (outfit) {
+      reply = `著住「${outfit.name}」成個人特別靚，今日心情滿分！👗✨`;
+    } else if (fedCount > 0) {
+      reply = `今日食咗 ${fedCount} 份香噴噴零食，個肚仔好滿足好開心！🥰`;
+    } else {
+      reply = '心情超好！如果可以食條肉泥貓條就仲開心添～🥢';
+    }
+    if (actor) setActorMood(actor, 'bliss');
+  } else {
+    if (totalWords >= 10) {
+      reply = `嘩！你已經學咗 ${totalWords} 個中英文生字啦！${cat.name} 超級佩服你，繼續加油！🌟`;
+    } else {
+      reply = `${cat.name} 會一直陪住你拼英文字同認中文字，每日學幾個就越嚟越叻！📚💪`;
+    }
+    if (actor) setActorMood(actor, 'excited');
+  }
+
+  if (actor) {
+    if (actor.behavior !== 'nap' && actor.behavior !== 'belly') {
+      actor.behavior = 'idle';
+      actor.timer = 2.4;
+    }
+    showActorBubble(actor, reply, 4.0);
+    spawnActorHearts(actor, ['💬', '💖', '✨']);
+  }
+  if (logEl) logEl.textContent = `💬 ${cat.name}話：「${reply}」`;
+  playTone(659.25, 0.07, 'triangle', 0, 0.06);
+  playTone(880, 0.09, 'triangle', 0.07, 0.05);
+  recordPlayroomWishInteraction(document.getElementById('playroom-chat-row'));
+}
+
 function initPlayroomArena() {
   initPlayroomActors();
   createPlayroomActorsDOM();
   bindPlayroomArenaEvents();
   setPlayroomToyMode(playroomSim.toyMode || 'free');
+  syncPlayroomLightsUI();
   renderPlayroomWishBar();
   renderPlayroomFocusDock();
+  greetPlayroomOnOpen();
   startPlayroomLoop();
 }
 
@@ -5459,6 +5984,11 @@ function renderPlayroomFocusDock() {
     <button type="button" class="quick-care-btn dress-btn" id="btn-playroom-open-wardrobe">👗 幫${cat.name}換新衫</button>
     <button type="button" class="quick-care-btn" data-quick-snack="fish">🐟 小魚乾 (2🍯)</button>
     <button type="button" class="quick-care-btn" data-quick-snack="churu">🥢 肉泥貓條 (3🍯)</button>
+    <div class="playroom-chat-row" id="playroom-chat-row">
+      <button type="button" class="chat-pill-btn" data-chat-topic="greet">👋 打招呼</button>
+      <button type="button" class="chat-pill-btn" data-chat-topic="mood">💬 問下心情</button>
+      <button type="button" class="chat-pill-btn" data-chat-topic="encourage">🎯 講句鼓勵話</button>
+    </div>
   `;
 
   const openBtn = document.getElementById('btn-playroom-open-wardrobe');
@@ -5467,6 +5997,33 @@ function renderPlayroomFocusDock() {
   actionsEl.querySelectorAll('[data-quick-snack]').forEach((btn) => {
     btn.addEventListener('click', () => handleQuickPlayroomSnack(btn.dataset.quickSnack));
   });
+  actionsEl.querySelectorAll('[data-chat-topic]').forEach((btn) => {
+    btn.addEventListener('click', () => handlePlayroomChat(btn.dataset.chatTopic));
+  });
+}
+
+function triggerBellyTickleVisual(actor) {
+  if (!actor || !actor.el) return;
+  const wrap = actor.el.querySelector('.cat25-wrap');
+  if (wrap) {
+    wrap.classList.remove('belly-tickle');
+    void wrap.offsetWidth;
+    wrap.classList.add('belly-tickle');
+  }
+}
+
+function handleBellyRubMotion(catId) {
+  const actor = playroomSim.actors[catId];
+  if (!actor || actor.behavior !== 'belly') return;
+  const now = Date.now();
+  if (actor.lastRubAt && now - actor.lastRubAt < 280) return;
+  actor.lastRubAt = now;
+  actor.timer = 5.2;
+  playTone(440, 0.05, 'sine', 0, 0.045);
+  playTone(554, 0.06, 'sine', 0.04, 0.04);
+  triggerBellyTickleVisual(actor);
+  spawnActorHearts(actor, ['💖', '✨']);
+  recordPlayroomWishInteraction(actor.el);
 }
 
 function handlePetPlayroomCat(catId) {
@@ -5477,21 +6034,25 @@ function handlePetPlayroomCat(catId) {
   saveProgress();
   refreshBearAvatars();
 
-  playTone(620, 0.08, 'sine', 0, 0.08);
-  playTone(760, 0.11, 'sine', 0.07, 0.07);
+  // Purring happy chord (no jump!)
+  playTone(392, 0.08, 'sine', 0, 0.07);
+  playTone(523.25, 0.11, 'sine', 0.06, 0.07);
 
-  // Real-time instant physical jump & happy reaction
-  actor.vz = 250;
-  actor.behavior = 'hop';
-  actor.timer = 1.4;
-  setActorMood(actor, 'excited');
+  // Flop on the floor exposing tummy for belly rubs
+  actor.z = 0;
+  actor.vz = 0;
+  actor.behavior = 'belly';
+  actor.timer = 5.2;
+  actor.lastRubAt = Date.now();
+  setActorMood(actor, 'belly');
+  triggerBellyTickleVisual(actor);
 
   const line = cat.petReactions[Math.floor(Math.random() * cat.petReactions.length)];
-  showActorBubble(actor, line, 2.8);
-  spawnActorHearts(actor);
+  showActorBubble(actor, line, 3.0);
+  spawnActorHearts(actor, ['👋', '💖', '✨']);
 
   const logEl = document.getElementById('playroom-activity-log');
-  if (logEl) logEl.textContent = `💕 你即場摸咗「${cat.name}」，佢開心地跳起：${line}`;
+  if (logEl) logEl.textContent = `🥰 「${cat.name}」攤喺地上露出肚腩任你摸！（移動滑鼠／手指喺佢肚仔掃下可以繼續搔肚腩～）`;
   renderPlayroomFocusDock();
   recordPlayroomWishInteraction(actor.el);
 }
@@ -5516,8 +6077,7 @@ function handleQuickPlayroomSnack(snackId) {
   playTone(783.99, 0.12, 'triangle', 0.08, 0.09);
 
   if (actor) {
-    actor.vz = 230;
-    setActorMood(actor, 'excited');
+    setActorMood(actor, 'bliss');
     showActorBubble(actor, `${snack.emoji} ${snack.reaction}`, 3);
     spawnActorHearts(actor, ['💖', snack.emoji, '✨']);
   }
@@ -5595,6 +6155,11 @@ function init() {
   const playroomWardrobeBtn = document.getElementById('btn-playroom-wardrobe');
   if (playroomWardrobeBtn) {
     playroomWardrobeBtn.addEventListener('click', () => openModal('modal-wardrobe'));
+  }
+
+  const playroomLightsBtn = document.getElementById('btn-playroom-lights');
+  if (playroomLightsBtn) {
+    playroomLightsBtn.addEventListener('click', () => setPlayroomLights(!playroomSim.lightsOff));
   }
 
   document.querySelectorAll('.toy-btn').forEach((btn) => {
